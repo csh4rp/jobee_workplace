@@ -11,7 +11,7 @@ namespace Jobee.Workplace.Jobs.RestApi.Offers;
 
 public static class OfferEndpoints
 {
-    public static void MapOfferEndpoints(this WebApplication app)
+    public static void MapOfferEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/offers")
             .WithTags("Offers");

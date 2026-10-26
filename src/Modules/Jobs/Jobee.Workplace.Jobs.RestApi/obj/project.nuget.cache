@@ -1,11 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "YEEgJsZL/Xs=",
+  "dgSpecHash": "KUcC9XdMD2I=",
   "success": true,
   "projectFilePath": "/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Jobs/Jobee.Workplace.Jobs.RestApi/Jobee.Workplace.Jobs.RestApi.csproj",
   "expectedPackageFiles": [
     "/home/kambie/.nuget/packages/asp.versioning.abstractions/10.2.1/asp.versioning.abstractions.10.2.1.nupkg.sha512",
     "/home/kambie/.nuget/packages/asp.versioning.http/10.2.3/asp.versioning.http.10.2.3.nupkg.sha512",
+    "/home/kambie/.nuget/packages/asp.versioning.mvc/10.2.1/asp.versioning.mvc.10.2.1.nupkg.sha512",
+    "/home/kambie/.nuget/packages/asp.versioning.mvc.apiexplorer/10.2.1/asp.versioning.mvc.apiexplorer.10.2.1.nupkg.sha512",
     "/home/kambie/.nuget/packages/fluentvalidation/12.1.1/fluentvalidation.12.1.1.nupkg.sha512",
     "/home/kambie/.nuget/packages/fluentvalidation.dependencyinjectionextensions/12.1.1/fluentvalidation.dependencyinjectionextensions.12.1.1.nupkg.sha512",
     "/home/kambie/.nuget/packages/masstransit/9.2.2/masstransit.9.2.2.nupkg.sha512",

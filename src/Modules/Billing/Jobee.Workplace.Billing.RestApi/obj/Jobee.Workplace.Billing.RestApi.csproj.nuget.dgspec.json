@@ -58,6 +58,7 @@
           },
           "centralPackageVersions": {
             "Asp.Versioning.Http": "10.2.3",
+            "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
             "FluentValidation": "12.1.1",
             "FluentValidation.DependencyInjectionExtensions": "12.1.1",
             "MassTransit.Abstractions": "9.2.2",
@@ -109,7 +110,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.112/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

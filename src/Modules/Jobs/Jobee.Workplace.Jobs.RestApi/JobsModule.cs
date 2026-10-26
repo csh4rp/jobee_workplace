@@ -1,8 +1,6 @@
 using System.Collections.Frozen;
 using System.Reflection;
 using Jobee.Workplace.Jobs.Infrastructure;
-using Jobee.Workplace.Jobs.RestApi.Categories;
-using Jobee.Workplace.Jobs.RestApi.Companies;
 using Jobee.Workplace.Shared.RestAPI;
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
@@ -42,7 +40,6 @@ public class JobsModule : IWebAppModule
 
     public void RegisterEndpoints(WebApplication app)
     {
-        app.MapCategoryEndpoints();
-        app.MapCompanyEndpoints();
+        app.MapJobsEndpoints();
     }
 }

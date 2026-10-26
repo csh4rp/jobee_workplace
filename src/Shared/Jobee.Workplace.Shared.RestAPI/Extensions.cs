@@ -42,7 +42,7 @@ public static class Extensions
             var name = moduleSection.Key;
 
             var appModuleType = files
-                .Where(file => file.EndsWith($".{name}.RestAPI.dll"))
+                .Where(file => file.EndsWith($".{name}.RestApi.dll", StringComparison.OrdinalIgnoreCase))
                 .Select(Assembly.LoadFile)
                 .SelectMany(assembly => assembly.GetExportedTypes())
                 .FirstOrDefault(t => t.IsAssignableTo(typeof(IWebAppModule)));
@@ -73,6 +73,12 @@ public static class Extensions
             options.ApiVersionReader = new MediaTypeApiVersionReader();
             options.AssumeDefaultVersionWhenUnspecified = true;
             options.DefaultApiVersion = new ApiVersion(1, 0);
+            options.ReportApiVersions = true;
+        }).AddApiExplorer(options =>
+        {
+            // Swagger documents are named "{module}-v{major}", e.g. "jobs-v1".
+            options.GroupNameFormat = "'v'V";
+            options.FormatGroupName = (group, apiVersion) => $"{group}-{apiVersion}";
         });
 
         builder.Services.AddOpenTelemetry()
@@ -110,12 +116,7 @@ public static class Extensions
     private static IServiceCollection AddSwaggerWithBearerToken(this IServiceCollection serviceCollection,
         List<IWebAppModule> modules)
     {
-        // AV0021: the version-less explorer is deliberate. Every endpoint lives in the single
-        // 1.0 version set declared in PrepareRestApiPipeline, so the generated document needs no
-        // per-version grouping. Revisit once a second API version ships.
-#pragma warning disable AV0021
         serviceCollection.AddEndpointsApiExplorer()
-#pragma warning restore AV0021
             .AddSwaggerGen(opt =>
             {
                 opt.AddSecurityDefinition("Bearer",
@@ -187,17 +188,13 @@ public static class Extensions
     
     public static WebApplication PrepareRestApiPipeline(this WebApplication app)
     {
-        app.NewApiVersionSet()
-            .HasApiVersion(new ApiVersion(1, 0))
-            .ReportApiVersions()
-            .Build();
-
         var modules = app.Services.GetServices<IWebAppModule>().ToList();
 
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger(o =>
             {
+                
             });
 
             app.UseSwaggerUI(options =>

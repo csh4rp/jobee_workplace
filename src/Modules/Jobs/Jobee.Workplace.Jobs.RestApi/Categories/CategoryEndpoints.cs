@@ -10,11 +10,10 @@ namespace Jobee.Workplace.Jobs.RestApi.Categories;
 
 public static class CategoryEndpoints
 {
-    public static void MapCategoryEndpoints(this WebApplication app)
+    public static void MapCategoryEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/categories")
-            .WithTags("Categories")
-            .WithGroupName("jobs-v1");
+            .WithTags("Categories");
 
         group.MapGet("/", GetCategories)
             .Produces<ResultPage<CategoryModel>>();
@@ -22,8 +21,7 @@ public static class CategoryEndpoints
             .Produces<CategoryModel>();
         group.MapPost("/", CreateCategory)
             .Produces<Guid>(StatusCodes.Status201Created);
-        group.MapPut("/{categoryId:guid}", UpdateCategory)
-            .Produces<Guid>();
+        group.MapPut("/{categoryId:guid}", UpdateCategory);
     }
 
     private static async Task<IResult> GetCategories([FromServices] IMediator mediator,

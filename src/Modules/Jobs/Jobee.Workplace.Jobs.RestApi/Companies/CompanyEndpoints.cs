@@ -10,7 +10,7 @@ namespace Jobee.Workplace.Jobs.RestApi.Companies;
 
 public static class CompanyEndpoints
 {
-    public static void MapCompanyEndpoints(this WebApplication app)
+    public static void MapCompanyEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/companies")
             .WithTags("Companies");

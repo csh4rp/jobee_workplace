@@ -6,7 +6,7 @@ public abstract class Entity<TId> where TId : IEquatable<TId>
 
     public TId Id { get; protected set; } = default!;
 
-    protected void EnqueueEvent(IDomainEvent domainEvent) => _domainEvents.Enqueue(domainEvent);
+    protected virtual void EnqueueEvent(IDomainEvent domainEvent) => _domainEvents.Enqueue(domainEvent);
 
     public IEnumerable<IDomainEvent> DequeueEvents()
     {
