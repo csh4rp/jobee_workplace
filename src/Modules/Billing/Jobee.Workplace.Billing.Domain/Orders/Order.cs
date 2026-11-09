@@ -1,4 +1,3 @@
-using Jobee.Workplace.Billing.Domain.Common;
 using Jobee.Workplace.Shared.Common.Models;
 using Jobee.Workplace.Shared.Domain;
 
@@ -12,17 +11,15 @@ public sealed class Order : Entity<Guid>
     
     public Guid ProductId { get; private set; }
     
-    public PeriodType? PeriodType { get; private set; }
-    
     public Money Price { get; private set; }
 
-    public Order(Guid companyId, DateTimeOffset createdAt, Guid productId, PeriodType? periodType, Money price)
+    public Order(Guid companyId, DateTimeOffset createdAt, Guid productId, Money price)
     {
+        Id = Guid.CreateVersion7();
         CompanyId = companyId;
         CreatedAt = createdAt;
         ProductId = productId;
-        PeriodType = periodType;
         Price = price;
-        EnqueueEvent(new OrderPlaced(Id, CompanyId, ProductId, PeriodType));
+        EnqueueEvent(new OrderPlaced(Id, CompanyId, ProductId));
     }
 }

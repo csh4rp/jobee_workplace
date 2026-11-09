@@ -1,11 +1,74 @@
 {
   "version": 3,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "MediatR.Contracts/2.0.1": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/MediatR.Contracts.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/MediatR.Contracts.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Jobee.Workplace.Billing.Common/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Jobee.Workplace.Billing.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Jobee.Workplace.Billing.Common.dll": {}
+        }
+      },
+      "Jobee.Workplace.Shared.Common/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Jobee.Workplace.Shared.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Jobee.Workplace.Shared.Common.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "MediatR.Contracts/2.0.1": {
+      "sha512": "FYv95bNT4UwcNA+G/J1oX5OpRiSUxteXaUt2BJbRSdRNiIUNbggJF69wy6mnk2wYToaanpdXZdCwVylt96MpwQ==",
+      "type": "package",
+      "path": "mediatr.contracts/2.0.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "gradient_128x128.png",
+        "lib/netstandard2.0/MediatR.Contracts.dll",
+        "lib/netstandard2.0/MediatR.Contracts.xml",
+        "mediatr.contracts.2.0.1.nupkg.sha512",
+        "mediatr.contracts.nuspec"
+      ]
+    },
+    "Jobee.Workplace.Billing.Common/1.0.0": {
+      "type": "project",
+      "path": "../Jobee.Workplace.Billing.Common/Jobee.Workplace.Billing.Common.csproj",
+      "msbuildProject": "../Jobee.Workplace.Billing.Common/Jobee.Workplace.Billing.Common.csproj"
+    },
+    "Jobee.Workplace.Shared.Common/1.0.0": {
+      "type": "project",
+      "path": "../../../Shared/Jobee.Workplace.Shared.Common/Jobee.Workplace.Shared.Common.csproj",
+      "msbuildProject": "../../../Shared/Jobee.Workplace.Shared.Common/Jobee.Workplace.Shared.Common.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "Jobee.Workplace.Billing.Common >= 1.0.0",
+      "Jobee.Workplace.Shared.Common >= 1.0.0",
+      "MediatR.Contracts >= 2.0.1"
+    ]
   },
   "packageFolders": {
     "/home/kambie/.nuget/packages/": {}
@@ -35,7 +98,14 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Common/Jobee.Workplace.Billing.Common.csproj": {
+              "projectPath": "/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Common/Jobee.Workplace.Billing.Common.csproj"
+            },
+            "/home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.Common/Jobee.Workplace.Shared.Common.csproj": {
+              "projectPath": "/home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.Common/Jobee.Workplace.Shared.Common.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
@@ -55,6 +125,13 @@
       "net10.0": {
         "framework": "net10.0",
         "targetAlias": "net10.0",
+        "dependencies": {
+          "MediatR.Contracts": {
+            "target": "Package",
+            "version": "[2.0.1, )",
+            "versionCentrallyManaged": true
+          }
+        },
         "centralPackageVersions": {
           "Asp.Versioning.Http": "10.2.3",
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
@@ -106,7 +183,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

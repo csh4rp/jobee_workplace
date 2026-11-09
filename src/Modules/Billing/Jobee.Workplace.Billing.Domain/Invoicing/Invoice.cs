@@ -1,57 +1,66 @@
+using Jobee.Workplace.Shared.Common.Models;
 using Jobee.Workplace.Shared.Domain;
 
 namespace Jobee.Workplace.Billing.Domain.Invoicing;
 
 public sealed class Invoice : Entity<Guid>
 {
-     public Guid OrderId { get; private set; }
-     
-     public Guid CompanyId { get; private set; }
-     
-     public DateTimeOffset CreatedAt { get; private set; }
-     
-     public InvoiceStatus Status { get; private set; }
+    public Guid? OrderId { get; private set; }
 
-     public Invoice(Guid orderId, Guid companyId, DateTimeOffset createdAt, InvoiceStatus status)
-     {
-          Id = Guid.CreateVersion7();
-          OrderId = orderId;
-          CompanyId = companyId;
-          CreatedAt = createdAt;
-          Status = status;
-          EnqueueEvent(new InvoiceCreated(Id, companyId));
-     }
-     
-     public void MarkAsPaid()
-     {
-          if (Status != InvoiceStatus.New)
-          {
-               throw new InvalidInvoiceStatusException($"Cannot mark invoice {Id} as paid because its status is {Status}");
-          }
-          
-          Status = InvoiceStatus.Paid;
-          EnqueueEvent(new InvoicePaid(Id, CompanyId));
-     }
-     
-     public void MarkAsOverdue()
-     {
-          if (Status != InvoiceStatus.New)
-          {
-               throw new InvalidInvoiceStatusException($"Cannot mark invoice {Id} as overdue because its status is {Status}");
-          }
-          
-          Status = InvoiceStatus.Overdue;
-          EnqueueEvent(new InvoiceOverdue(Id, CompanyId));
-     }
-     
-     public void MarkAsCanceled()
-     {
-          if (Status != InvoiceStatus.New)
-          {
-               throw new InvalidInvoiceStatusException($"Cannot mark invoice {Id} as canceled because its status is {Status}");
-          }
-          
-          Status = InvoiceStatus.Canceled;
-          EnqueueEvent(new InvoiceCanceled(Id, CompanyId));
-     }
+    public Guid? SubscriptionId { get; private set; }
+    
+    public DateTimeOffset CreatedAt { get; private set; }
+    
+    public InvoiceStatus Status { get; private set; }
+    
+    public Money Price { get; private set; }
+
+    private Invoice(Guid? orderId, Guid? subscriptionId, DateTimeOffset createdAt, Money price)
+    {
+        Id = Guid.CreateVersion7();
+        OrderId = orderId;
+        SubscriptionId = subscriptionId;
+        CreatedAt = createdAt;
+        Status = InvoiceStatus.Pending;
+        Price = price;
+        EnqueueEvent(new InvoiceCreated(Id));
+    }
+    
+    public void MarkAsPaid()
+    {
+        if (Status != InvoiceStatus.Pending)
+        {
+            throw new InvalidOperationException("Only pending invoices can be marked as paid.");
+        }
+
+        Status = InvoiceStatus.Paid;
+        EnqueueEvent(new InvoicePaid(Id, OrderId, SubscriptionId));
+    }
+    
+    public void MarkAsOverdue()
+    {
+        if (Status != InvoiceStatus.Pending)
+        {
+            throw new InvalidOperationException("Only pending invoices can be marked as overdue.");
+        }
+
+        Status = InvoiceStatus.Overdue;
+    }
+    
+    public void MarkAsCanceled()
+    {
+        if (Status != InvoiceStatus.Pending)
+        {
+            throw new InvalidOperationException("Only pending invoices can be marked as canceled.");
+        }
+
+        Status = InvoiceStatus.Canceled;
+    }
+
+    public static Invoice FromOrder(Guid orderId, DateTimeOffset createdAt, Money price) => 
+        new(orderId, null, createdAt, price);
+    
+    public static Invoice FromSubscription(Guid subscriptionId, DateTimeOffset createdAt, Money price) => 
+        new(null, subscriptionId, createdAt, price);
+    
 }

@@ -12,3 +12,11 @@
 /home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/obj/Debug/net10.0/Jobee.Workplace.Billing.Contracts.xml
 /home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/obj/Debug/net10.0/Jobee.Workplace.Billing.Contracts.pdb
 /home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/obj/Debug/net10.0/ref/Jobee.Workplace.Billing.Contracts.dll
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/bin/Debug/net10.0/Jobee.Workplace.Billing.Common.dll
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/bin/Debug/net10.0/Jobee.Workplace.Shared.Common.dll
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/bin/Debug/net10.0/Jobee.Workplace.Shared.Common.pdb
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/bin/Debug/net10.0/Jobee.Workplace.Shared.Common.xml
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/bin/Debug/net10.0/Jobee.Workplace.Billing.Common.pdb
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/bin/Debug/net10.0/Jobee.Workplace.Billing.Common.xml
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/obj/Debug/net10.0/Jobee.Workplace.Billing.Contracts.csproj.AssemblyReference.cache
+/home/kambie/Projects/jobee/jobee_workplace/src/Modules/Billing/Jobee.Workplace.Billing.Contracts/obj/Debug/net10.0/Jobee.Wo.AC3FA409.Up2Date

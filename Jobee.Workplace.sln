@@ -56,6 +56,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jobee.Workplace.BackgroundW
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jobee.Workplace.Shared.RestAPI", "src\Shared\Jobee.Workplace.Shared.RestAPI\Jobee.Workplace.Shared.RestAPI.csproj", "{C42DB494-1D42-4EA9-A612-12A918DB4C76}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jobee.Workplace.Billing.Common", "src\Modules\Billing\Jobee.Workplace.Billing.Common\Jobee.Workplace.Billing.Common.csproj", "{D5B61633-FE82-4E9A-B27C-278E968492BE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -88,6 +90,7 @@ Global
 		{3A492781-232D-4F02-8143-8BDDAE6C1BCB} = {61CA94FB-EF4F-4501-A6FC-D35920246E00}
 		{3AEDE8CE-146A-4B9A-92C5-DDD9545C7E22} = {61CA94FB-EF4F-4501-A6FC-D35920246E00}
 		{C42DB494-1D42-4EA9-A612-12A918DB4C76} = {60672755-A4CE-499B-B988-5D20AF2EE81B}
+		{D5B61633-FE82-4E9A-B27C-278E968492BE} = {F3D8FB58-66B3-4FB8-8C64-B95D5C479006}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{9663DFE0-8953-4AB4-B8FA-65F028BE7797}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -170,5 +173,9 @@ Global
 		{C42DB494-1D42-4EA9-A612-12A918DB4C76}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C42DB494-1D42-4EA9-A612-12A918DB4C76}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C42DB494-1D42-4EA9-A612-12A918DB4C76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5B61633-FE82-4E9A-B27C-278E968492BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5B61633-FE82-4E9A-B27C-278E968492BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5B61633-FE82-4E9A-B27C-278E968492BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5B61633-FE82-4E9A-B27C-278E968492BE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

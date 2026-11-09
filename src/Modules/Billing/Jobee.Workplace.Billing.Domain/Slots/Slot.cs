@@ -2,9 +2,9 @@ using Jobee.Workplace.Shared.Domain;
 
 namespace Jobee.Workplace.Billing.Domain.Slots;
 
-public sealed class Slot : Entity<Guid>
+public sealed class Slot : AggregateRoot<Guid>
 {
-    public Guid OrderId { get; private set; }
+    public Guid InvoiceId { get; private set; }
     
     public Guid CompanyId { get; private set; }
     
@@ -16,10 +16,11 @@ public sealed class Slot : Entity<Guid>
     
     public DateTimeOffset? AcquiredAt { get; private set; }
 
-    public Slot(Guid orderId, Guid companyId, Guid productId, DateTimeOffset expiresAt)
+
+    public Slot(Guid invoiceId, Guid companyId, Guid productId, DateTimeOffset expiresAt)
     {
         Id = Guid.CreateVersion7();
-        OrderId = orderId;
+        InvoiceId = invoiceId;
         CompanyId = companyId;
         ProductId = productId;
         ExpiresAt = expiresAt;

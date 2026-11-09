@@ -6,4 +6,15 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <PackageReference Include="FluentValidation" />
+      <PackageReference Include="MediatR"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Jobee.Workplace.Billing.Contracts\Jobee.Workplace.Billing.Contracts.csproj" />
+      <ProjectReference Include="..\Jobee.Workplace.Billing.Domain\Jobee.Workplace.Billing.Domain.csproj" />
+      <ProjectReference Include="..\..\..\Shared\Jobee.Workplace.Shared.Application\Jobee.Workplace.Shared.Application.csproj" />
+    </ItemGroup>
+
 </Project>
