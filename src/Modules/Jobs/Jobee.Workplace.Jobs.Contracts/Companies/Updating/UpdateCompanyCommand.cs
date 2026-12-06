@@ -1,11 +1,11 @@
-using MediatR;
+using Jobee.Workplace.Shared.Contracts.Commands;
 using Jobee.Workplace.Jobs.Contracts.Shared;
 
 namespace Jobee.Workplace.Jobs.Contracts.Companies.Updating;
 
-public class UpdateCompanyCommand : IRequest
+public record UpdateCompanyCommand : CommandBase
 {
-    public Guid Id { get; private set; }
+    public Guid CompanyId { get; private set; }
 
     public required string Name { get; init; }
 
@@ -13,6 +13,6 @@ public class UpdateCompanyCommand : IRequest
 
     public required AddressModel Address { get; init; }
 
-    public void SetId(Guid id) => Id = id;
+    public void SetCompanyId(Guid companyId) => CompanyId = companyId;
 }
 

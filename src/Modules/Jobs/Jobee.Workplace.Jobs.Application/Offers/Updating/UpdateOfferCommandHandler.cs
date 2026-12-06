@@ -1,11 +1,12 @@
 using Jobee.Workplace.Jobs.Contracts.Offers.Updating;
 using Jobee.Workplace.Jobs.Domain.Offers;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Jobs.Application.Offers.Updating;
 
-public class UpdateOfferCommandHandler : IRequestHandler<UpdateOfferCommand>
+public class UpdateOfferCommandHandler : RequestHandlerAsync<UpdateOfferCommand>
 {
     private readonly IOfferRepository _offerRepository;
     private readonly ILogger<UpdateOfferCommandHandler> _logger;
@@ -16,26 +17,29 @@ public class UpdateOfferCommandHandler : IRequestHandler<UpdateOfferCommand>
         _logger = logger;
     }
 
-    public async Task Handle(UpdateOfferCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<UpdateOfferCommand> HandleAsync(UpdateOfferCommand command, CancellationToken cancellationToken = default)
     {
-        var offer = await _offerRepository.GetByIdAsync(request.OfferId, cancellationToken);
+        var offer = await _offerRepository.GetByIdAsync(command.OfferId, cancellationToken);
 
-        var requirements = request.Requirements.Select(r => r.ToRequirement(offer.Id));
+        var requirements = command.Requirements.Select(r => r.ToRequirement(offer.Id));
 
-        var locations = request.Locations.Select(l => l.ToLocation(offer.Id));
+        var locations = command.Locations.Select(l => l.ToLocation(offer.Id));
 
         offer.Update(
-            request.CategoryId,
-            request.Title,
-            request.Description, 
-            request.WorkType.ToWorkType(),
-            request.ContractType.ToContractType(),
+            command.CategoryId,
+            command.Title,
+            command.Description, 
+            command.WorkType.ToWorkType(),
+            command.ContractType.ToContractType(),
             requirements,
             locations);
 
         await _offerRepository.UpdateAsync(offer, cancellationToken);
 
         _logger.LogInformation("Offer {OfferId} updated", offer.Id);
+
+        return await base.HandleAsync(command, cancellationToken);
     }
 }
 

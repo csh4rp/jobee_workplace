@@ -1,11 +1,12 @@
 using Jobee.Workplace.Jobs.Contracts.Offers.Creation;
 using Jobee.Workplace.Jobs.Domain.Offers;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Jobs.Application.Offers.Creation;
 
-public class CreateOfferCommandHandler : IRequestHandler<CreateOfferCommand, Guid>
+public class CreateOfferCommandHandler : RequestHandlerAsync<CreateOfferCommand>
 {
     private readonly IOfferRepository _offerRepository;
     private readonly ILogger<CreateOfferCommandHandler> _logger;
@@ -16,22 +17,23 @@ public class CreateOfferCommandHandler : IRequestHandler<CreateOfferCommand, Gui
         _logger = logger;
     }
 
-    public async Task<Guid> Handle(CreateOfferCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<CreateOfferCommand> HandleAsync(CreateOfferCommand command, CancellationToken cancellationToken = default)
     {
-        var offerId = Guid.CreateVersion7();
+        var offerId = command.OfferId;
 
-        var requirements = request.Requirements.Select(r => r.ToRequirement(offerId));
-        var locations = request.Locations.Select(l => l.ToLocation(offerId));
+        var requirements = command.Requirements.Select(r => r.ToRequirement(offerId));
+        var locations = command.Locations.Select(l => l.ToLocation(offerId));
 
         var offer = new Offer(
             offerId,
-            request.CompanyId,
-            request.CategoryId,
+            command.CompanyId,
+            command.CategoryId,
             DateTimeOffset.UtcNow,
-            request.Title,
-            request.Description,
-            request.WorkType.ToWorkType(),
-            request.ContractType.ToContractType(),
+            command.Title,
+            command.Description,
+            command.WorkType.ToWorkType(),
+            command.ContractType.ToContractType(),
             requirements,
             locations);
 
@@ -39,7 +41,7 @@ public class CreateOfferCommandHandler : IRequestHandler<CreateOfferCommand, Gui
 
         _logger.LogInformation("Offer {OfferId} created", offer.Id);
 
-        return offer.Id;
+        return await base.HandleAsync(command, cancellationToken);
     }
 }
 

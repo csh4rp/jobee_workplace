@@ -11,9 +11,4 @@
       <ProjectReference Include="..\Jobee.Workplace.Billing.Application\Jobee.Workplace.Billing.Application.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <PackageReference Include="MassTransit.Abstractions" />
-      <PackageReference Include="MediatR" />
-    </ItemGroup>
-
 </Project>

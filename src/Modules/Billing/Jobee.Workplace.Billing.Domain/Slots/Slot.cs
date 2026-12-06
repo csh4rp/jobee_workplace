@@ -8,8 +8,6 @@ public sealed class Slot : AggregateRoot<Guid>
     
     public Guid CompanyId { get; private set; }
     
-    public Guid ProductId { get; private set; }
-    
     public DateTimeOffset ExpiresAt { get; private set; }
     
     public Guid? AcquiredByOfferId { get; private set; }
@@ -17,12 +15,11 @@ public sealed class Slot : AggregateRoot<Guid>
     public DateTimeOffset? AcquiredAt { get; private set; }
 
 
-    public Slot(Guid invoiceId, Guid companyId, Guid productId, DateTimeOffset expiresAt)
+    public Slot(Guid invoiceId, Guid companyId, DateTimeOffset expiresAt)
     {
         Id = Guid.CreateVersion7();
         InvoiceId = invoiceId;
         CompanyId = companyId;
-        ProductId = productId;
         ExpiresAt = expiresAt;
     }
 
@@ -40,6 +37,6 @@ public sealed class Slot : AggregateRoot<Guid>
 
         AcquiredByOfferId = offerId;
         AcquiredAt = timestamp;
-        EnqueueEvent(new SlotAcquired(Id, CompanyId, ProductId));
+        EnqueueEvent(new SlotAcquired(Id, CompanyId));
     }
 }

@@ -1,11 +1,12 @@
 using Jobee.Workplace.Billing.Contracts.Orders.Placement;
 using Jobee.Workplace.Billing.Domain.Orders;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Billing.Application.Orders.Placement;
 
-public class PlaceOrderCommandHandler : IRequestHandler<PlaceOrderCommand, Guid>
+public class PlaceOrderCommandHandler : RequestHandlerAsync<PlaceOrderCommand>
 {
     private readonly IOrderRepository _orderRepository;
     private readonly ILogger<PlaceOrderCommandHandler> _logger;
@@ -16,14 +17,15 @@ public class PlaceOrderCommandHandler : IRequestHandler<PlaceOrderCommand, Guid>
         _logger = logger;
     }
 
-    public async Task<Guid> Handle(PlaceOrderCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<PlaceOrderCommand> HandleAsync(PlaceOrderCommand command, CancellationToken cancellationToken = default)
     {
-        var order = request.ToOrder();
+        var order = command.ToOrder();
         await _orderRepository.AddAsync(order, cancellationToken);
         
         _logger.LogInformation("Order with ID {OrderId} has been placed for Company ID {CompanyId} and Product ID {ProductId}.",
             order.Id, order.CompanyId, order.ProductId);
         
-        return order.Id;
+        return await base.HandleAsync(command, cancellationToken);
     }
 }

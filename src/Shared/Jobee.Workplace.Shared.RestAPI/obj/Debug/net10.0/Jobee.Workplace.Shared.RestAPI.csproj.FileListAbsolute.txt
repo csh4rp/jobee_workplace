@@ -43,8 +43,5 @@
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/obj/Debug/net10.0/Jobee.Workplace.Shared.RestAPI.pdb
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/obj/Debug/net10.0/ref/Jobee.Workplace.Shared.RestAPI.dll
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/bin/Debug/net10.0/Jobee.Workplace.Infrastructure.Postgres.dll
-/home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/bin/Debug/net10.0/Jobee.Workplace.Infrastructure.RabbitMQ.dll
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/bin/Debug/net10.0/Jobee.Workplace.Infrastructure.Postgres.pdb
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/bin/Debug/net10.0/Jobee.Workplace.Infrastructure.Postgres.xml
-/home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/bin/Debug/net10.0/Jobee.Workplace.Infrastructure.RabbitMQ.pdb
-/home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.RestAPI/bin/Debug/net10.0/Jobee.Workplace.Infrastructure.RabbitMQ.xml

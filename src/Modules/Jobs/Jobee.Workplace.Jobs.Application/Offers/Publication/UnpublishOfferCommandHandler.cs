@@ -1,11 +1,12 @@
 using Jobee.Workplace.Jobs.Contracts.Offers.Publication;
 using Jobee.Workplace.Jobs.Domain.Offers;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Jobs.Application.Offers.Publication;
 
-public class UnpublishOfferCommandHandler : IRequestHandler<UnpublishOfferCommand>
+public class UnpublishOfferCommandHandler : RequestHandlerAsync<UnpublishOfferCommand>
 {
     private readonly IOfferRepository _offerRepository;
     private readonly ILogger<UnpublishOfferCommandHandler> _logger;
@@ -16,15 +17,18 @@ public class UnpublishOfferCommandHandler : IRequestHandler<UnpublishOfferComman
         _logger = logger;
     }
 
-    public async Task Handle(UnpublishOfferCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<UnpublishOfferCommand> HandleAsync(UnpublishOfferCommand command, CancellationToken cancellationToken = default)
     {
-        var offer = await _offerRepository.GetByIdAsync(request.OfferId, cancellationToken);
+        var offer = await _offerRepository.GetByIdAsync(command.OfferId, cancellationToken);
 
-        offer.Unpublish();
+        offer.MarkAsUnpublished();
 
         await _offerRepository.UpdateAsync(offer, cancellationToken);
 
         _logger.LogInformation("Offer {OfferId} unpublished", offer.Id);
+
+        return await base.HandleAsync(command, cancellationToken);
     }
 }
 

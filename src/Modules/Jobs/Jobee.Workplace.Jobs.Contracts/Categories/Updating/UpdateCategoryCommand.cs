@@ -1,10 +1,10 @@
-using MediatR;
+using Jobee.Workplace.Shared.Contracts.Commands;
 
 namespace Jobee.Workplace.Jobs.Contracts.Categories.Updating;
 
-public class UpdateCategoryCommand : IRequest
+public record UpdateCategoryCommand : CommandBase
 {
-    public Guid Id { get; private set; }
+    public Guid CategoryId { get; private set; }
     
     public Guid? ParentId { get; init; }
     
@@ -12,6 +12,6 @@ public class UpdateCategoryCommand : IRequest
     
     public required string Name { get; init; }
     
-    public void SetId(Guid id) => Id = id;
+    public void SetCategoryId(Guid categoryId) => CategoryId = categoryId;
 }
 

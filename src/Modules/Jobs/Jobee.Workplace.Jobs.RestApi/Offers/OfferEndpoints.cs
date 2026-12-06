@@ -4,7 +4,8 @@ using Jobee.Workplace.Jobs.Contracts.Offers.Queries;
 using Jobee.Workplace.Jobs.Contracts.Offers.Shared;
 using Jobee.Workplace.Jobs.Contracts.Offers.Updating;
 using Jobee.Workplace.Shared.Contracts.Paging;
-using MediatR;
+using Paramore.Brighter;
+using Paramore.Darker;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Jobee.Workplace.Jobs.RestApi.Offers;
@@ -32,7 +33,7 @@ public static class OfferEndpoints
             .Produces<Guid>(StatusCodes.Status201Created);
     }
 
-    private static async Task<IResult> GetOffers([FromServices] IMediator mediator,
+    private static async Task<IResult> GetOffers([FromServices] IQueryProcessor queryProcessor,
         [AsParameters] GetOffersQuery query,
         [FromQuery] Guid? companyId,
         CancellationToken cancellationToken)
@@ -42,55 +43,57 @@ public static class OfferEndpoints
             query.SetCompanyId(companyId.Value);
         }
 
-        var offers = await mediator.Send(query, cancellationToken);
+        var offers = await queryProcessor.ExecuteAsync(query, cancellationToken);
         return Results.Ok(offers);
     }
 
-    private static async Task<IResult> GetOffer([FromServices] IMediator mediator,
+    private static async Task<IResult> GetOffer([FromServices] IQueryProcessor queryProcessor,
         [FromRoute] Guid offerId,
         CancellationToken cancellationToken)
     {
-        var offer = await mediator.Send(new GetOfferQuery(offerId), cancellationToken);
+        var offer = await queryProcessor.ExecuteAsync(new GetOfferQuery(offerId), cancellationToken);
         return Results.Ok(offer);
     }
 
-    private static async Task<IResult> CreateOffer([FromServices] IMediator mediator,
+    private static async Task<IResult> CreateOffer([FromServices] IAmACommandProcessor commandProcessor,
         [FromRoute] Guid companyId,
         [FromBody] CreateOfferCommand command,
         CancellationToken cancellationToken)
     {
         command.SetCompanyId(companyId);
-        var offerId = await mediator.Send(command, cancellationToken);
+        var offerId = Guid.CreateVersion7();
+        command.SetOfferId(offerId);
+        await commandProcessor.SendAsync(command, cancellationToken: cancellationToken);
         return Results.Created($"/offers/{offerId}", offerId);
     }
 
-    private static async Task<IResult> UpdateOffer([FromServices] IMediator mediator,
+    private static async Task<IResult> UpdateOffer([FromServices] IAmACommandProcessor commandProcessor,
         [FromRoute] Guid offerId,
         [FromBody] UpdateOfferCommand command,
         CancellationToken cancellationToken)
     {
         command.SetOfferId(offerId);
-        await mediator.Send(command, cancellationToken);
+        await commandProcessor.SendAsync(command, cancellationToken: cancellationToken);
         return Results.NoContent();
     }
 
-    private static async Task<IResult> PublishOffer([FromServices] IMediator mediator,
+    private static async Task<IResult> PublishOffer([FromServices] IAmACommandProcessor commandProcessor,
         [FromRoute] Guid offerId,
         CancellationToken cancellationToken)
     {
         var command = new PublishOfferCommand();
         command.SetOfferId(offerId);
-        await mediator.Send(command, cancellationToken);
+        await commandProcessor.SendAsync(command, cancellationToken: cancellationToken);
         return Results.NoContent();
     }
 
-    private static async Task<IResult> UnpublishOffer([FromServices] IMediator mediator,
+    private static async Task<IResult> UnpublishOffer([FromServices] IAmACommandProcessor commandProcessor,
         [FromRoute] Guid offerId,
         CancellationToken cancellationToken)
     {
         var command = new UnpublishOfferCommand();
         command.SetOfferId(offerId);
-        await mediator.Send(command, cancellationToken);
+        await commandProcessor.SendAsync(command, cancellationToken: cancellationToken);
         return Results.NoContent();
     }
 }

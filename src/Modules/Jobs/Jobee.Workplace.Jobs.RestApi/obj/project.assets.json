@@ -101,117 +101,6 @@
           }
         }
       },
-      "MassTransit/9.2.2": {
-        "type": "package",
-        "dependencies": {
-          "MassTransit.Abstractions": "9.2.2"
-        },
-        "compile": {
-          "lib/net10.0/MassTransit.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MassTransit.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "MassTransit.Abstractions/9.2.2": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/MassTransit.Abstractions.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MassTransit.Abstractions.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "MassTransit.EntityFrameworkCore/9.2.2": {
-        "type": "package",
-        "dependencies": {
-          "MassTransit": "9.2.2",
-          "Microsoft.EntityFrameworkCore.Relational": "10.0.0"
-        },
-        "compile": {
-          "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "MassTransit.Quartz/9.2.2": {
-        "type": "package",
-        "dependencies": {
-          "MassTransit": "9.2.2",
-          "Quartz": "3.22.0",
-          "Quartz.Extensions.Hosting": "3.22.0"
-        },
-        "compile": {
-          "lib/net10.0/MassTransit.QuartzIntegration.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MassTransit.QuartzIntegration.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "MassTransit.RabbitMQ/9.2.2": {
-        "type": "package",
-        "dependencies": {
-          "MassTransit": "9.2.2",
-          "RabbitMQ.Client": "7.2.2"
-        },
-        "compile": {
-          "lib/net10.0/MassTransit.RabbitMqTransport.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MassTransit.RabbitMqTransport.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "MediatR/14.2.0": {
-        "type": "package",
-        "dependencies": {
-          "MediatR.Contracts": "[2.0.1, 3.0.0)",
-          "Microsoft.IdentityModel.JsonWebTokens": "8.14.0"
-        },
-        "compile": {
-          "lib/net10.0/MediatR.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MediatR.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "MediatR.Contracts/2.0.1": {
-        "type": "package",
-        "compile": {
-          "lib/netstandard2.0/MediatR.Contracts.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/netstandard2.0/MediatR.Contracts.dll": {
-            "related": ".xml"
-          }
-        }
-      },
       "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.12": {
         "type": "package",
         "dependencies": {
@@ -278,6 +167,38 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.Bcl.Cryptography.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net8.0/_._": {}
+        }
+      },
+      "Microsoft.Bcl.HashCode/6.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/Microsoft.Bcl.HashCode.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/Microsoft.Bcl.HashCode.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Bcl.TimeProvider/10.0.12": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Microsoft.Bcl.TimeProvider.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Bcl.TimeProvider.dll": {
             "related": ".xml"
           }
         },
@@ -362,6 +283,81 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
+      "Microsoft.Extensions.Configuration/11.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Primitives": "11.0.0"
+        },
+        "compile": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.Configuration.Abstractions/11.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Primitives": "11.0.0"
+        },
+        "compile": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.Configuration.Binder/11.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Configuration": "11.0.0",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0"
+        },
+        "compile": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/netstandard2.0/Microsoft.Extensions.Configuration.Binder.targets": {}
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/_._": {}
+        }
+      },
       "Microsoft.Extensions.DependencyModel/10.0.0": {
         "type": "package",
         "compile": {
@@ -392,6 +388,42 @@
           "lib/net10.0/Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "Microsoft.Extensions.Logging.Abstractions/11.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "System.Diagnostics.DiagnosticSource": "11.0.0"
+        },
+        "compile": {
+          "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/Microsoft.Extensions.Logging.Abstractions.targets": {}
+        }
+      },
+      "Microsoft.Extensions.Primitives/11.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/_._": {}
         }
       },
       "Microsoft.IdentityModel.Abstractions/8.19.2": {
@@ -499,6 +531,63 @@
         "runtime": {
           "lib/net8.0/Microsoft.OpenApi.dll": {
             "related": ".pdb;.xml"
+          }
+        }
+      },
+      "Namotion.Reflection/3.5.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Namotion.Reflection.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Namotion.Reflection.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.4": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "NJsonSchema/11.6.1": {
+        "type": "package",
+        "dependencies": {
+          "NJsonSchema.Annotations": "11.6.1",
+          "Namotion.Reflection": "3.5.0",
+          "Newtonsoft.Json": "13.0.3"
+        },
+        "compile": {
+          "lib/net8.0/NJsonSchema.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/NJsonSchema.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "NJsonSchema.Annotations/11.6.1": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/NJsonSchema.Annotations.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/NJsonSchema.Annotations.dll": {
+            "related": ".xml"
           }
         }
       },
@@ -680,61 +769,90 @@
           }
         }
       },
-      "Quartz/3.22.0": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/Quartz.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/Quartz.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "Quartz.Extensions.DependencyInjection/3.22.0": {
+      "Paramore.Brighter/10.8.1": {
         "type": "package",
         "dependencies": {
-          "Quartz": "3.22.0"
+          "Microsoft.Bcl.HashCode": "6.0.0",
+          "Microsoft.Bcl.TimeProvider": "10.0.12",
+          "NJsonSchema": "11.6.1",
+          "Newtonsoft.Json": "13.0.4",
+          "OpenTelemetry": "1.19.1",
+          "Polly": "8.8.0"
         },
         "compile": {
-          "lib/net10.0/Quartz.Extensions.DependencyInjection.dll": {
+          "lib/net10.0/Paramore.Brighter.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Quartz.Extensions.DependencyInjection.dll": {
+          "lib/net10.0/Paramore.Brighter.dll": {
             "related": ".xml"
           }
         }
       },
-      "Quartz.Extensions.Hosting/3.22.0": {
+      "Paramore.Brighter.Extensions.DependencyInjection/10.8.1": {
         "type": "package",
         "dependencies": {
-          "Quartz.Extensions.DependencyInjection": "3.22.0"
+          "Paramore.Brighter": "10.8.1"
         },
         "compile": {
-          "lib/net10.0/Quartz.Extensions.Hosting.dll": {
+          "lib/net10.0/Paramore.Brighter.Extensions.DependencyInjection.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Quartz.Extensions.Hosting.dll": {
+          "lib/net10.0/Paramore.Brighter.Extensions.DependencyInjection.dll": {
             "related": ".xml"
           }
         }
       },
-      "RabbitMQ.Client/7.2.2": {
+      "Paramore.Darker/4.1.1": {
         "type": "package",
         "compile": {
-          "lib/net8.0/RabbitMQ.Client.dll": {
-            "related": ".xml"
+          "lib/net9.0/Paramore.Darker.dll": {}
+        },
+        "runtime": {
+          "lib/net9.0/Paramore.Darker.dll": {}
+        }
+      },
+      "Paramore.Darker.AspNetCore/4.1.1": {
+        "type": "package",
+        "dependencies": {
+          "Paramore.Darker": "4.1.1"
+        },
+        "compile": {
+          "lib/net9.0/Paramore.Darker.AspNetCore.dll": {}
+        },
+        "runtime": {
+          "lib/net9.0/Paramore.Darker.AspNetCore.dll": {}
+        }
+      },
+      "Polly/8.8.0": {
+        "type": "package",
+        "dependencies": {
+          "Polly.Core": "8.8.0"
+        },
+        "compile": {
+          "lib/net6.0/Polly.dll": {
+            "related": ".pdb;.xml"
           }
         },
         "runtime": {
-          "lib/net8.0/RabbitMQ.Client.dll": {
-            "related": ".xml"
+          "lib/net6.0/Polly.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
+      "Polly.Core/8.8.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Polly.Core.dll": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Polly.Core.dll": {
+            "related": ".pdb;.xml"
           }
         }
       },
@@ -836,6 +954,22 @@
           "Microsoft.AspNetCore.App"
         ]
       },
+      "System.Diagnostics.DiagnosticSource/11.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/_._": {}
+        }
+      },
       "System.IdentityModel.Tokens.Jwt/8.19.2": {
         "type": "package",
         "dependencies": {
@@ -853,12 +987,36 @@
           }
         }
       },
+      "Jobee.Workplace.Billing.Common/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Jobee.Workplace.Billing.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Jobee.Workplace.Billing.Common.dll": {}
+        }
+      },
+      "Jobee.Workplace.Billing.Contracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Jobee.Workplace.Billing.Common": "1.0.0",
+          "Jobee.Workplace.Shared.Common": "1.0.0",
+          "Jobee.Workplace.Shared.Contracts": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Jobee.Workplace.Billing.Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Jobee.Workplace.Billing.Contracts.dll": {}
+        }
+      },
       "Jobee.Workplace.Infrastructure.Postgres/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "Jobee.Workplace.Shared.Infrastructure": "1.0.0",
-          "MassTransit.EntityFrameworkCore": "9.2.2",
           "Microsoft.AspNetCore.DataProtection.EntityFrameworkCore": "10.0.12",
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "10.0.12",
@@ -871,31 +1029,16 @@
           "bin/placeholder/Jobee.Workplace.Infrastructure.Postgres.dll": {}
         }
       },
-      "Jobee.Workplace.Infrastructure.RabbitMQ/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "dependencies": {
-          "Jobee.Workplace.Shared.Application": "1.0.0",
-          "Jobee.Workplace.Shared.Infrastructure": "1.0.0",
-          "MassTransit.EntityFrameworkCore": "9.2.2",
-          "MassTransit.Quartz": "9.2.2",
-          "MassTransit.RabbitMQ": "9.2.2"
-        },
-        "compile": {
-          "bin/placeholder/Jobee.Workplace.Infrastructure.RabbitMQ.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Jobee.Workplace.Infrastructure.RabbitMQ.dll": {}
-        }
-      },
       "Jobee.Workplace.Jobs.Application/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "FluentValidation": "12.1.1",
+          "Jobee.Workplace.Billing.Contracts": "1.0.0",
           "Jobee.Workplace.Jobs.Contracts": "1.0.0",
           "Jobee.Workplace.Jobs.Domain": "1.0.0",
-          "MediatR": "14.2.0"
+          "Jobee.Workplace.Shared.Application": "1.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0"
         },
         "compile": {
           "bin/placeholder/Jobee.Workplace.Jobs.Application.dll": {}
@@ -908,8 +1051,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
-          "Jobee.Workplace.Shared.Contracts": "1.0.0",
-          "MediatR.Contracts": "2.0.1"
+          "Jobee.Workplace.Shared.Contracts": "1.0.0"
         },
         "compile": {
           "bin/placeholder/Jobee.Workplace.Jobs.Contracts.dll": {}
@@ -938,7 +1080,6 @@
           "Jobee.Workplace.Jobs.Contracts": "1.0.0",
           "Jobee.Workplace.Jobs.Domain": "1.0.0",
           "Jobee.Workplace.Shared.Infrastructure": "1.0.0",
-          "MediatR": "14.2.0",
           "Microsoft.EntityFrameworkCore.Relational": "10.0.12"
         },
         "compile": {
@@ -954,8 +1095,12 @@
         "dependencies": {
           "Jobee.Workplace.Shared.Common": "1.0.0",
           "Jobee.Workplace.Shared.Contracts": "1.0.0",
-          "MediatR": "14.2.0",
-          "MediatR.Contracts": "2.0.1",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "Paramore.Brighter.Extensions.DependencyInjection": "10.8.1",
+          "Paramore.Darker.AspNetCore": "4.1.1",
           "Scrutor": "7.0.0"
         },
         "compile": {
@@ -978,6 +1123,10 @@
       "Jobee.Workplace.Shared.Contracts/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Paramore.Brighter": "10.8.1",
+          "Paramore.Darker": "4.1.1"
+        },
         "compile": {
           "bin/placeholder/Jobee.Workplace.Shared.Contracts.dll": {}
         },
@@ -1004,7 +1153,6 @@
         "dependencies": {
           "Jobee.Workplace.Shared.Application": "1.0.0",
           "Jobee.Workplace.Shared.Domain": "1.0.0",
-          "MassTransit.Abstractions": "9.2.2",
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Serilog": "4.4.0"
         },
@@ -1024,7 +1172,6 @@
           "FluentValidation": "12.1.1",
           "FluentValidation.DependencyInjectionExtensions": "12.1.1",
           "Jobee.Workplace.Infrastructure.Postgres": "1.0.0",
-          "Jobee.Workplace.Infrastructure.RabbitMQ": "1.0.0",
           "Jobee.Workplace.Shared.Infrastructure": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
           "Microsoft.AspNetCore.OpenApi": "10.0.12",
@@ -1153,155 +1300,6 @@
         "lib/net8.0/FluentValidation.DependencyInjectionExtensions.xml"
       ]
     },
-    "MassTransit/9.2.2": {
-      "sha512": "ihHu8frvV6/sLPxYurx9uvfmLGoRoqQGtYpDpoqSeXOYeQSwN5LgXJcL8SqIQZI84Zoo9Z9aXnWPb4uukIxeQQ==",
-      "type": "package",
-      "path": "masstransit/9.2.2",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NuGet.README.md",
-        "lib/net10.0/MassTransit.dll",
-        "lib/net10.0/MassTransit.xml",
-        "lib/net472/MassTransit.dll",
-        "lib/net472/MassTransit.xml",
-        "lib/net8.0/MassTransit.dll",
-        "lib/net8.0/MassTransit.xml",
-        "lib/net9.0/MassTransit.dll",
-        "lib/net9.0/MassTransit.xml",
-        "lib/netstandard2.0/MassTransit.dll",
-        "lib/netstandard2.0/MassTransit.xml",
-        "masstransit.9.2.2.nupkg.sha512",
-        "masstransit.nuspec",
-        "mt-logo-small.png"
-      ]
-    },
-    "MassTransit.Abstractions/9.2.2": {
-      "sha512": "IiHPBPoeZ8kjvC00xMsUT/mwHIqEkyQuf+KCupGu4kmeBUU9huuK7iBSH666S83azr/yYkYMVxa1o5ZbZLvISw==",
-      "type": "package",
-      "path": "masstransit.abstractions/9.2.2",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NuGet.README.md",
-        "lib/net10.0/MassTransit.Abstractions.dll",
-        "lib/net10.0/MassTransit.Abstractions.xml",
-        "lib/net472/MassTransit.Abstractions.dll",
-        "lib/net472/MassTransit.Abstractions.xml",
-        "lib/net8.0/MassTransit.Abstractions.dll",
-        "lib/net8.0/MassTransit.Abstractions.xml",
-        "lib/net9.0/MassTransit.Abstractions.dll",
-        "lib/net9.0/MassTransit.Abstractions.xml",
-        "lib/netstandard2.0/MassTransit.Abstractions.dll",
-        "lib/netstandard2.0/MassTransit.Abstractions.xml",
-        "masstransit.abstractions.9.2.2.nupkg.sha512",
-        "masstransit.abstractions.nuspec",
-        "mt-logo-small.png"
-      ]
-    },
-    "MassTransit.EntityFrameworkCore/9.2.2": {
-      "sha512": "ngMn1KqiItuCled3hQUSeq7o8cDru7p7WNk8Yf9yxNbPHmR0MI0D461N4O+aPpaLbLFcCuAYnoT9xCqPjxuaGA==",
-      "type": "package",
-      "path": "masstransit.entityframeworkcore/9.2.2",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NuGet.README.md",
-        "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll",
-        "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.xml",
-        "lib/net8.0/MassTransit.EntityFrameworkCoreIntegration.dll",
-        "lib/net8.0/MassTransit.EntityFrameworkCoreIntegration.xml",
-        "lib/net9.0/MassTransit.EntityFrameworkCoreIntegration.dll",
-        "lib/net9.0/MassTransit.EntityFrameworkCoreIntegration.xml",
-        "masstransit.entityframeworkcore.9.2.2.nupkg.sha512",
-        "masstransit.entityframeworkcore.nuspec",
-        "mt-logo-small.png"
-      ]
-    },
-    "MassTransit.Quartz/9.2.2": {
-      "sha512": "qOjiTc9LigvNu5MSXUTT38PCqOm8rRhNqWqKpOQNGsUIzsHZ2VRck+XszG/5bVRjnq+O/omNMBV5noQHxUhswg==",
-      "type": "package",
-      "path": "masstransit.quartz/9.2.2",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NuGet.README.md",
-        "lib/net10.0/MassTransit.QuartzIntegration.dll",
-        "lib/net10.0/MassTransit.QuartzIntegration.xml",
-        "lib/net472/MassTransit.QuartzIntegration.dll",
-        "lib/net472/MassTransit.QuartzIntegration.xml",
-        "lib/net8.0/MassTransit.QuartzIntegration.dll",
-        "lib/net8.0/MassTransit.QuartzIntegration.xml",
-        "lib/net9.0/MassTransit.QuartzIntegration.dll",
-        "lib/net9.0/MassTransit.QuartzIntegration.xml",
-        "lib/netstandard2.0/MassTransit.QuartzIntegration.dll",
-        "lib/netstandard2.0/MassTransit.QuartzIntegration.xml",
-        "masstransit.quartz.9.2.2.nupkg.sha512",
-        "masstransit.quartz.nuspec",
-        "mt-logo-small.png"
-      ]
-    },
-    "MassTransit.RabbitMQ/9.2.2": {
-      "sha512": "Nf8ldx5tgZrfulK4mzkRIt149cMEpVGJAbiS+FA0GGDgnRZRNJtFJPzwdx4iV9knaJH1vXsmJVChQaSRS/myjg==",
-      "type": "package",
-      "path": "masstransit.rabbitmq/9.2.2",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NuGet.README.md",
-        "lib/net10.0/MassTransit.RabbitMqTransport.dll",
-        "lib/net10.0/MassTransit.RabbitMqTransport.xml",
-        "lib/net472/MassTransit.RabbitMqTransport.dll",
-        "lib/net472/MassTransit.RabbitMqTransport.xml",
-        "lib/net8.0/MassTransit.RabbitMqTransport.dll",
-        "lib/net8.0/MassTransit.RabbitMqTransport.xml",
-        "lib/net9.0/MassTransit.RabbitMqTransport.dll",
-        "lib/net9.0/MassTransit.RabbitMqTransport.xml",
-        "lib/netstandard2.0/MassTransit.RabbitMqTransport.dll",
-        "lib/netstandard2.0/MassTransit.RabbitMqTransport.xml",
-        "masstransit.rabbitmq.9.2.2.nupkg.sha512",
-        "masstransit.rabbitmq.nuspec",
-        "mt-logo-small.png"
-      ]
-    },
-    "MediatR/14.2.0": {
-      "sha512": "1vqNVS6ijU0IF78vDfIE99pi0iTa+M/1ztRlM98P+KL+Loi/O4knaR2+ex0AqbT5xBl01VFryjuYUAFtvGwzOQ==",
-      "type": "package",
-      "path": "mediatr/14.2.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "LICENSE.md",
-        "README.md",
-        "gradient_128x128.png",
-        "lib/net10.0/MediatR.dll",
-        "lib/net10.0/MediatR.xml",
-        "lib/net462/MediatR.dll",
-        "lib/net462/MediatR.xml",
-        "lib/net8.0/MediatR.dll",
-        "lib/net8.0/MediatR.xml",
-        "lib/net9.0/MediatR.dll",
-        "lib/net9.0/MediatR.xml",
-        "lib/netstandard2.0/MediatR.dll",
-        "lib/netstandard2.0/MediatR.xml",
-        "mediatr.14.2.0.nupkg.sha512",
-        "mediatr.nuspec"
-      ]
-    },
-    "MediatR.Contracts/2.0.1": {
-      "sha512": "FYv95bNT4UwcNA+G/J1oX5OpRiSUxteXaUt2BJbRSdRNiIUNbggJF69wy6mnk2wYToaanpdXZdCwVylt96MpwQ==",
-      "type": "package",
-      "path": "mediatr.contracts/2.0.1",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "gradient_128x128.png",
-        "lib/netstandard2.0/MediatR.Contracts.dll",
-        "lib/netstandard2.0/MediatR.Contracts.xml",
-        "mediatr.contracts.2.0.1.nupkg.sha512",
-        "mediatr.contracts.nuspec"
-      ]
-    },
     "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.12": {
       "sha512": "DeE+Bq2OqB3FikFkZk+7gFBeLOQhkSolejLrbi+a9zpfvXtW1Ff6Nd6DIvHXIm+pc4aM4+52vDy3jnuau0qoUQ==",
       "type": "package",
@@ -1380,6 +1378,56 @@
         "lib/netstandard2.1/Microsoft.Bcl.Cryptography.xml",
         "microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
         "microsoft.bcl.cryptography.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Bcl.HashCode/6.0.0": {
+      "sha512": "GI4jcoi6eC9ZhNOQylIBaWOQjyGaR8T6N3tC1u8p3EXfndLCVNNWa+Zp+ocjvvS3kNBN09Zma2HXL0ezO0dRfw==",
+      "type": "package",
+      "path": "microsoft.bcl.hashcode/6.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "buildTransitive/net461/Microsoft.Bcl.HashCode.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Bcl.HashCode.targets",
+        "lib/net462/Microsoft.Bcl.HashCode.dll",
+        "lib/net462/Microsoft.Bcl.HashCode.xml",
+        "lib/net6.0/Microsoft.Bcl.HashCode.dll",
+        "lib/net6.0/Microsoft.Bcl.HashCode.xml",
+        "lib/netstandard2.0/Microsoft.Bcl.HashCode.dll",
+        "lib/netstandard2.0/Microsoft.Bcl.HashCode.xml",
+        "lib/netstandard2.1/Microsoft.Bcl.HashCode.dll",
+        "lib/netstandard2.1/Microsoft.Bcl.HashCode.xml",
+        "microsoft.bcl.hashcode.6.0.0.nupkg.sha512",
+        "microsoft.bcl.hashcode.nuspec"
+      ]
+    },
+    "Microsoft.Bcl.TimeProvider/10.0.12": {
+      "sha512": "YgZ5iXpo16E5nqvIqNiJXzyG8DiBsx3wg4jcwz8zxnxDV798izSzJn/PBg7s+xLU57+myilIxEg2RhQmNCcl0w==",
+      "type": "package",
+      "path": "microsoft.bcl.timeprovider/10.0.12",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Bcl.TimeProvider.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net8.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Bcl.TimeProvider.targets",
+        "lib/net462/Microsoft.Bcl.TimeProvider.dll",
+        "lib/net462/Microsoft.Bcl.TimeProvider.xml",
+        "lib/net8.0/Microsoft.Bcl.TimeProvider.dll",
+        "lib/net8.0/Microsoft.Bcl.TimeProvider.xml",
+        "lib/netstandard2.0/Microsoft.Bcl.TimeProvider.dll",
+        "lib/netstandard2.0/Microsoft.Bcl.TimeProvider.xml",
+        "microsoft.bcl.timeprovider.10.0.12.nupkg.sha512",
+        "microsoft.bcl.timeprovider.nuspec",
         "useSharedDesignerContext.txt"
       ]
     },
@@ -1730,6 +1778,127 @@
         "microsoft.extensions.caching.hybrid.nuspec"
       ]
     },
+    "Microsoft.Extensions.Configuration/11.0.0": {
+      "sha512": "VQS/GkFU9oLQmXZv0AR/zluF0YAbEAoUQ5aYMqcRc2TWeKa6m2AjInAOnDhCcoWI5a6LQUCzTcl8B3DZZaPZLg==",
+      "type": "package",
+      "path": "microsoft.extensions.configuration/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net10.0/_._",
+        "buildTransitive/net461/Microsoft.Extensions.Configuration.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Configuration.targets",
+        "lib/net10.0/Microsoft.Extensions.Configuration.dll",
+        "lib/net10.0/Microsoft.Extensions.Configuration.xml",
+        "lib/net11.0/Microsoft.Extensions.Configuration.dll",
+        "lib/net11.0/Microsoft.Extensions.Configuration.xml",
+        "lib/net462/Microsoft.Extensions.Configuration.dll",
+        "lib/net462/Microsoft.Extensions.Configuration.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Configuration.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Configuration.xml",
+        "microsoft.extensions.configuration.11.0.0.nupkg.sha512",
+        "microsoft.extensions.configuration.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.Configuration.Abstractions/11.0.0": {
+      "sha512": "oyBSWnEsEi9SZTiwAfuKIdVIiEZ7TvNOtdFaGqyzF9WtomNV+uZHCqhQbnz/ipjtM50BYJ4s0MWbYafolq2mAg==",
+      "type": "package",
+      "path": "microsoft.extensions.configuration.abstractions/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net10.0/_._",
+        "buildTransitive/net461/Microsoft.Extensions.Configuration.Abstractions.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Configuration.Abstractions.targets",
+        "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll",
+        "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.Configuration.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.Configuration.Abstractions.xml",
+        "lib/net462/Microsoft.Extensions.Configuration.Abstractions.dll",
+        "lib/net462/Microsoft.Extensions.Configuration.Abstractions.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Configuration.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Configuration.Abstractions.xml",
+        "microsoft.extensions.configuration.abstractions.11.0.0.nupkg.sha512",
+        "microsoft.extensions.configuration.abstractions.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.Configuration.Binder/11.0.0": {
+      "sha512": "3eoaKF4Stat1PSN+KFwqmy04sM9DwGuHM1o1lHwuNFM/TqwQ+PCIvaQHS4lcT3kJl5rwvDK4w/rIlR0wc024eQ==",
+      "type": "package",
+      "path": "microsoft.extensions.configuration.binder/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "analyzers/dotnet/cs/Microsoft.Extensions.Configuration.Binder.SourceGeneration.dll",
+        "analyzers/dotnet/cs/cs/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/de/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/es/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/fr/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/it/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/ja/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/ko/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/pl/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/pt-BR/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/ru/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/tr/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/zh-Hans/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "analyzers/dotnet/cs/zh-Hant/Microsoft.Extensions.Configuration.Binder.SourceGeneration.resources.dll",
+        "buildTransitive/netstandard2.0/Microsoft.Extensions.Configuration.Binder.targets",
+        "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll",
+        "lib/net10.0/Microsoft.Extensions.Configuration.Binder.xml",
+        "lib/net11.0/Microsoft.Extensions.Configuration.Binder.dll",
+        "lib/net11.0/Microsoft.Extensions.Configuration.Binder.xml",
+        "lib/net462/Microsoft.Extensions.Configuration.Binder.dll",
+        "lib/net462/Microsoft.Extensions.Configuration.Binder.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Configuration.Binder.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Configuration.Binder.xml",
+        "microsoft.extensions.configuration.binder.11.0.0.nupkg.sha512",
+        "microsoft.extensions.configuration.binder.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0": {
+      "sha512": "a2c4Kp55miXT6G+DSb75pczXQJHgNMzPyZEyMxrrKxuQrgvctcDWJWD9fVe/uGbQdu4Z0c3B7AVKp1DXmD64nQ==",
+      "type": "package",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net10.0/_._",
+        "buildTransitive/net461/Microsoft.Extensions.DependencyInjection.Abstractions.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyInjection.Abstractions.targets",
+        "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+        "microsoft.extensions.dependencyinjection.abstractions.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
     "Microsoft.Extensions.DependencyModel/10.0.0": {
       "sha512": "RFYJR7APio/BiqdQunRq6DB+nDB6nc2qhHr77mlvZ0q0BT8PubMXN7XicmfzCbrDE/dzhBnUKBRXLTcqUiZDGg==",
       "type": "package",
@@ -1773,6 +1942,103 @@
         "lib/net10.0/Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.xml",
         "microsoft.extensions.diagnostics.healthchecks.entityframeworkcore.10.0.12.nupkg.sha512",
         "microsoft.extensions.diagnostics.healthchecks.entityframeworkcore.nuspec"
+      ]
+    },
+    "Microsoft.Extensions.Logging.Abstractions/11.0.0": {
+      "sha512": "MTMO2V1eT9Dm5VIpJGLNwIjAjoBErUlfuB+DEaZ0tb8J+Nf/Xlj8he5AztK9p1iOJPIyuBeOrVy2u/CSdsfzPw==",
+      "type": "package",
+      "path": "microsoft.extensions.logging.abstractions/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "analyzers/dotnet/roslyn3.11/cs/Microsoft.Extensions.Logging.Generators.dll",
+        "analyzers/dotnet/roslyn3.11/cs/cs/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/de/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/es/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/fr/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/it/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/ja/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/ko/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/pl/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/pt-BR/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/ru/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/tr/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/zh-Hans/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn3.11/cs/zh-Hant/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/Microsoft.Extensions.Logging.Generators.dll",
+        "analyzers/dotnet/roslyn4.0/cs/cs/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/de/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/es/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/fr/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/it/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/ja/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/ko/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/pl/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/pt-BR/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/ru/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/tr/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/zh-Hans/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.0/cs/zh-Hant/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Logging.Generators.dll",
+        "analyzers/dotnet/roslyn4.4/cs/cs/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/de/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/es/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/fr/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/it/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/ja/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/ko/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/pl/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/pt-BR/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/ru/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/tr/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/zh-Hans/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "analyzers/dotnet/roslyn4.4/cs/zh-Hant/Microsoft.Extensions.Logging.Generators.resources.dll",
+        "buildTransitive/net10.0/Microsoft.Extensions.Logging.Abstractions.targets",
+        "buildTransitive/net461/Microsoft.Extensions.Logging.Abstractions.targets",
+        "buildTransitive/net462/Microsoft.Extensions.Logging.Abstractions.targets",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Logging.Abstractions.targets",
+        "buildTransitive/netstandard2.0/Microsoft.Extensions.Logging.Abstractions.targets",
+        "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll",
+        "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.Logging.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.Logging.Abstractions.xml",
+        "lib/net462/Microsoft.Extensions.Logging.Abstractions.dll",
+        "lib/net462/Microsoft.Extensions.Logging.Abstractions.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Logging.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Logging.Abstractions.xml",
+        "microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+        "microsoft.extensions.logging.abstractions.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.Primitives/11.0.0": {
+      "sha512": "HH2akbW2HeY/xeZJA5UceuQQX+1Pv/Kxrz/x4XPoH6wYDtgPIlBeOTZlQXlT+b50b1Ym/xfP+WJCX9FW4uLBXQ==",
+      "type": "package",
+      "path": "microsoft.extensions.primitives/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net10.0/_._",
+        "buildTransitive/net461/Microsoft.Extensions.Primitives.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Primitives.targets",
+        "lib/net10.0/Microsoft.Extensions.Primitives.dll",
+        "lib/net10.0/Microsoft.Extensions.Primitives.xml",
+        "lib/net11.0/Microsoft.Extensions.Primitives.dll",
+        "lib/net11.0/Microsoft.Extensions.Primitives.xml",
+        "lib/net462/Microsoft.Extensions.Primitives.dll",
+        "lib/net462/Microsoft.Extensions.Primitives.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Primitives.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Primitives.xml",
+        "microsoft.extensions.primitives.11.0.0.nupkg.sha512",
+        "microsoft.extensions.primitives.nuspec",
+        "useSharedDesignerContext.txt"
       ]
     },
     "Microsoft.IdentityModel.Abstractions/8.19.2": {
@@ -1947,6 +2213,90 @@
         "lib/netstandard2.0/Microsoft.OpenApi.xml",
         "microsoft.openapi.2.12.0.nupkg.sha512",
         "microsoft.openapi.nuspec"
+      ]
+    },
+    "Namotion.Reflection/3.5.0": {
+      "sha512": "FnASiAaTGSmB4SaSroIwnK4ph9noFIXZpPOMezDqWw5S/TNakzSnawPeM7u0Auq1/EqJXeqG4s6UjfrGBH33Ow==",
+      "type": "package",
+      "path": "namotion.reflection/3.5.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net462/Namotion.Reflection.dll",
+        "lib/net462/Namotion.Reflection.xml",
+        "lib/net8.0/Namotion.Reflection.dll",
+        "lib/net8.0/Namotion.Reflection.xml",
+        "lib/netstandard2.0/Namotion.Reflection.dll",
+        "lib/netstandard2.0/Namotion.Reflection.xml",
+        "namotion.reflection.3.5.0.nupkg.sha512",
+        "namotion.reflection.nuspec"
+      ]
+    },
+    "Newtonsoft.Json/13.0.4": {
+      "sha512": "pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A==",
+      "type": "package",
+      "path": "newtonsoft.json/13.0.4",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE.md",
+        "README.md",
+        "lib/net20/Newtonsoft.Json.dll",
+        "lib/net20/Newtonsoft.Json.xml",
+        "lib/net35/Newtonsoft.Json.dll",
+        "lib/net35/Newtonsoft.Json.xml",
+        "lib/net40/Newtonsoft.Json.dll",
+        "lib/net40/Newtonsoft.Json.xml",
+        "lib/net45/Newtonsoft.Json.dll",
+        "lib/net45/Newtonsoft.Json.xml",
+        "lib/net6.0/Newtonsoft.Json.dll",
+        "lib/net6.0/Newtonsoft.Json.xml",
+        "lib/netstandard1.0/Newtonsoft.Json.dll",
+        "lib/netstandard1.0/Newtonsoft.Json.xml",
+        "lib/netstandard1.3/Newtonsoft.Json.dll",
+        "lib/netstandard1.3/Newtonsoft.Json.xml",
+        "lib/netstandard2.0/Newtonsoft.Json.dll",
+        "lib/netstandard2.0/Newtonsoft.Json.xml",
+        "newtonsoft.json.13.0.4.nupkg.sha512",
+        "newtonsoft.json.nuspec",
+        "packageIcon.png"
+      ]
+    },
+    "NJsonSchema/11.6.1": {
+      "sha512": "miqvNY4OSXCWVqaMqt0A8VUkij0UH1oPosHMLP+t6/nWNSSzWDPmm7G2DjVW7M9evy0x5DE2pS/DDTtKCpbzSQ==",
+      "type": "package",
+      "path": "njsonschema/11.6.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "NuGetIcon.png",
+        "README.md",
+        "lib/net462/NJsonSchema.dll",
+        "lib/net462/NJsonSchema.xml",
+        "lib/net8.0/NJsonSchema.dll",
+        "lib/net8.0/NJsonSchema.xml",
+        "lib/netstandard2.0/NJsonSchema.dll",
+        "lib/netstandard2.0/NJsonSchema.xml",
+        "njsonschema.11.6.1.nupkg.sha512",
+        "njsonschema.nuspec"
+      ]
+    },
+    "NJsonSchema.Annotations/11.6.1": {
+      "sha512": "WA4z8iK+0SOh2/qoo7rtEanj/LjJZ8oWWoXI8u1xcYMk6VzHONqpabJBYGrzqDO41ld+VQHOFL+B8MXncIVSSA==",
+      "type": "package",
+      "path": "njsonschema.annotations/11.6.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "NuGetIcon.png",
+        "README.md",
+        "lib/net462/NJsonSchema.Annotations.dll",
+        "lib/net462/NJsonSchema.Annotations.xml",
+        "lib/netstandard2.0/NJsonSchema.Annotations.dll",
+        "lib/netstandard2.0/NJsonSchema.Annotations.xml",
+        "njsonschema.annotations.11.6.1.nupkg.sha512",
+        "njsonschema.annotations.nuspec"
       ]
     },
     "Npgsql/10.0.3": {
@@ -2239,88 +2589,129 @@
         "opentelemetry.instrumentation.entityframeworkcore.nuspec"
       ]
     },
-    "Quartz/3.22.0": {
-      "sha512": "Bq7XJNnFC1l54jpELSPi5xZ8QbA9wFpJOeMJ1MsS1LSS+yUFa/5dvAm5YGIaiq41szwCmRisZL+iwrhBUvIBPA==",
+    "Paramore.Brighter/10.8.1": {
+      "sha512": "pXCkFKpqwreP0nSCt2NsjNXv886bBQQK5d+tCxGaBp5Fm1MMUR2H3Hvpeg3mHFW9ZDagK9vHwatmLov6X7dYMw==",
       "type": "package",
-      "path": "quartz/3.22.0",
+      "path": "paramore.brighter/10.8.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "README.md",
-        "lib/net10.0/Quartz.dll",
-        "lib/net10.0/Quartz.xml",
-        "lib/net462/Quartz.dll",
-        "lib/net462/Quartz.xml",
-        "lib/net472/Quartz.dll",
-        "lib/net472/Quartz.xml",
-        "lib/net8.0/Quartz.dll",
-        "lib/net8.0/Quartz.xml",
-        "lib/net9.0/Quartz.dll",
-        "lib/net9.0/Quartz.xml",
-        "lib/netstandard2.0/Quartz.dll",
-        "lib/netstandard2.0/Quartz.xml",
-        "quartz-logo-small.png",
-        "quartz.3.22.0.nupkg.sha512",
-        "quartz.nuspec"
+        "lib/net10.0/Paramore.Brighter.dll",
+        "lib/net10.0/Paramore.Brighter.xml",
+        "lib/net8.0/Paramore.Brighter.dll",
+        "lib/net8.0/Paramore.Brighter.xml",
+        "lib/net9.0/Paramore.Brighter.dll",
+        "lib/net9.0/Paramore.Brighter.xml",
+        "lib/netstandard2.0/Paramore.Brighter.dll",
+        "lib/netstandard2.0/Paramore.Brighter.xml",
+        "packageicon.png",
+        "paramore.brighter.10.8.1.nupkg.sha512",
+        "paramore.brighter.nuspec"
       ]
     },
-    "Quartz.Extensions.DependencyInjection/3.22.0": {
-      "sha512": "xfr8PRBtQDFwiUdbmIi56QX1vpMdBVKTsu0dHakUqRwc5lpe6IgzOIseQzq1tPlnlTCZleplJfH6InSj5E3lQw==",
+    "Paramore.Brighter.Extensions.DependencyInjection/10.8.1": {
+      "sha512": "3HId3TRnZwCqkxwIySn2wWGF6LYj/ZoiwpQIFDSvf65ME/QG3dfhWCMLpLEmtDs7ZS/UIbW2shKL5le8bhpf6A==",
       "type": "package",
-      "path": "quartz.extensions.dependencyinjection/3.22.0",
+      "path": "paramore.brighter.extensions.dependencyinjection/10.8.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "README.md",
-        "lib/net10.0/Quartz.Extensions.DependencyInjection.dll",
-        "lib/net10.0/Quartz.Extensions.DependencyInjection.xml",
-        "lib/net8.0/Quartz.Extensions.DependencyInjection.dll",
-        "lib/net8.0/Quartz.Extensions.DependencyInjection.xml",
-        "lib/net9.0/Quartz.Extensions.DependencyInjection.dll",
-        "lib/net9.0/Quartz.Extensions.DependencyInjection.xml",
-        "lib/netstandard2.0/Quartz.Extensions.DependencyInjection.dll",
-        "lib/netstandard2.0/Quartz.Extensions.DependencyInjection.xml",
-        "quartz-logo-small.png",
-        "quartz.extensions.dependencyinjection.3.22.0.nupkg.sha512",
-        "quartz.extensions.dependencyinjection.nuspec"
+        "lib/net10.0/Paramore.Brighter.Extensions.DependencyInjection.dll",
+        "lib/net10.0/Paramore.Brighter.Extensions.DependencyInjection.xml",
+        "lib/net8.0/Paramore.Brighter.Extensions.DependencyInjection.dll",
+        "lib/net8.0/Paramore.Brighter.Extensions.DependencyInjection.xml",
+        "lib/net9.0/Paramore.Brighter.Extensions.DependencyInjection.dll",
+        "lib/net9.0/Paramore.Brighter.Extensions.DependencyInjection.xml",
+        "lib/netstandard2.0/Paramore.Brighter.Extensions.DependencyInjection.dll",
+        "lib/netstandard2.0/Paramore.Brighter.Extensions.DependencyInjection.xml",
+        "packageicon.png",
+        "paramore.brighter.extensions.dependencyinjection.10.8.1.nupkg.sha512",
+        "paramore.brighter.extensions.dependencyinjection.nuspec"
       ]
     },
-    "Quartz.Extensions.Hosting/3.22.0": {
-      "sha512": "zVDs4nHELhjabZ8WEfP7j/wcG6DKKtYvULoQL8Oix4vyisvBD9kCMiQVFSQ5PnmWW0O8PH/JuahBLp0e6JxIYQ==",
+    "Paramore.Darker/4.1.1": {
+      "sha512": "O4SnZ408v6yEg8y3JX6+2DYlWpmVRaTiGyPmkLFgiaadB9jaPS/q2LcR622KOYIUX3Wq+DCR/wdsNSP0pzEiEQ==",
       "type": "package",
-      "path": "quartz.extensions.hosting/3.22.0",
+      "path": "paramore.darker/4.1.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "README.md",
-        "lib/net10.0/Quartz.Extensions.Hosting.dll",
-        "lib/net10.0/Quartz.Extensions.Hosting.xml",
-        "lib/net8.0/Quartz.Extensions.Hosting.dll",
-        "lib/net8.0/Quartz.Extensions.Hosting.xml",
-        "lib/net9.0/Quartz.Extensions.Hosting.dll",
-        "lib/net9.0/Quartz.Extensions.Hosting.xml",
-        "lib/netstandard2.0/Quartz.Extensions.Hosting.dll",
-        "lib/netstandard2.0/Quartz.Extensions.Hosting.xml",
-        "quartz-logo-small.png",
-        "quartz.extensions.hosting.3.22.0.nupkg.sha512",
-        "quartz.extensions.hosting.nuspec"
+        "lib/net8.0/Paramore.Darker.dll",
+        "lib/net9.0/Paramore.Darker.dll",
+        "lib/netstandard2.0/Paramore.Darker.dll",
+        "paramore.darker.4.1.1.nupkg.sha512",
+        "paramore.darker.nuspec"
       ]
     },
-    "RabbitMQ.Client/7.2.2": {
-      "sha512": "k4b6RnTXpLbsF96V93ooNYxgPMnoA2tEm24B6AXNJr1mG8wwNYdA1XJtgU66L5xqeGyveS7SJriRzlX3cbqQNA==",
+    "Paramore.Darker.AspNetCore/4.1.1": {
+      "sha512": "JcVj6ndvNqdYuV2WuGxxnhxv86ER6x29TJMTHnyZycu6UsDcQrpeqFG23rJ0uoF9ZomNk+gdQGxrjxubtCOHYA==",
       "type": "package",
-      "path": "rabbitmq.client/7.2.2",
+      "path": "paramore.darker.aspnetcore/4.1.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "README.md",
-        "icon.png",
-        "lib/net8.0/RabbitMQ.Client.dll",
-        "lib/net8.0/RabbitMQ.Client.xml",
-        "lib/netstandard2.0/RabbitMQ.Client.dll",
-        "lib/netstandard2.0/RabbitMQ.Client.xml",
-        "rabbitmq.client.7.2.2.nupkg.sha512",
-        "rabbitmq.client.nuspec"
+        "lib/net8.0/Paramore.Darker.AspNetCore.dll",
+        "lib/net9.0/Paramore.Darker.AspNetCore.dll",
+        "lib/netstandard2.0/Paramore.Darker.AspNetCore.dll",
+        "paramore.darker.aspnetcore.4.1.1.nupkg.sha512",
+        "paramore.darker.aspnetcore.nuspec"
+      ]
+    },
+    "Polly/8.8.0": {
+      "sha512": "1/jm0wQA0hjcY8OcGx2HLzj4Tx33IpmEWWPUcekt07V7VO8suAUmeDRD7VM5wy9614pJMI2M0TB1pwKVflh4CQ==",
+      "type": "package",
+      "path": "polly/8.8.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "lib/net462/Polly.dll",
+        "lib/net462/Polly.pdb",
+        "lib/net462/Polly.xml",
+        "lib/net472/Polly.dll",
+        "lib/net472/Polly.pdb",
+        "lib/net472/Polly.xml",
+        "lib/net6.0/Polly.dll",
+        "lib/net6.0/Polly.pdb",
+        "lib/net6.0/Polly.xml",
+        "lib/netstandard2.0/Polly.dll",
+        "lib/netstandard2.0/Polly.pdb",
+        "lib/netstandard2.0/Polly.xml",
+        "package-icon.png",
+        "package-readme.md",
+        "polly.8.8.0.nupkg.sha512",
+        "polly.nuspec"
+      ]
+    },
+    "Polly.Core/8.8.0": {
+      "sha512": "TewV9uNFsoRFggoFbTAGFwsMYPuckA+wTIpQPyhLL9BANRPQRENz2S4bwATrB3HBOakN5oKLFIllPiDnVecmJg==",
+      "type": "package",
+      "path": "polly.core/8.8.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "lib/net462/Polly.Core.dll",
+        "lib/net462/Polly.Core.pdb",
+        "lib/net462/Polly.Core.xml",
+        "lib/net472/Polly.Core.dll",
+        "lib/net472/Polly.Core.pdb",
+        "lib/net472/Polly.Core.xml",
+        "lib/net6.0/Polly.Core.dll",
+        "lib/net6.0/Polly.Core.pdb",
+        "lib/net6.0/Polly.Core.xml",
+        "lib/net8.0/Polly.Core.dll",
+        "lib/net8.0/Polly.Core.pdb",
+        "lib/net8.0/Polly.Core.xml",
+        "lib/netstandard2.0/Polly.Core.dll",
+        "lib/netstandard2.0/Polly.Core.pdb",
+        "lib/netstandard2.0/Polly.Core.xml",
+        "package-icon.png",
+        "package-readme.md",
+        "polly.core.8.8.0.nupkg.sha512",
+        "polly.core.nuspec"
       ]
     },
     "Scrutor/7.0.0": {
@@ -2453,6 +2844,32 @@
         "swashbuckle.aspnetcore.swaggerui.nuspec"
       ]
     },
+    "System.Diagnostics.DiagnosticSource/11.0.0": {
+      "sha512": "+boRR9uSKiIPtFeRLGwO5xylhDF80xpwM+dmk5jgIqqeUKLbujGkGICMTKqQrBzKO6fIp8BU8DV6YZkQukqo3A==",
+      "type": "package",
+      "path": "system.diagnostics.diagnosticsource/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net10.0/_._",
+        "buildTransitive/net461/System.Diagnostics.DiagnosticSource.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/netcoreapp2.0/System.Diagnostics.DiagnosticSource.targets",
+        "lib/net10.0/System.Diagnostics.DiagnosticSource.dll",
+        "lib/net10.0/System.Diagnostics.DiagnosticSource.xml",
+        "lib/net11.0/System.Diagnostics.DiagnosticSource.dll",
+        "lib/net11.0/System.Diagnostics.DiagnosticSource.xml",
+        "lib/net462/System.Diagnostics.DiagnosticSource.dll",
+        "lib/net462/System.Diagnostics.DiagnosticSource.xml",
+        "lib/netstandard2.0/System.Diagnostics.DiagnosticSource.dll",
+        "lib/netstandard2.0/System.Diagnostics.DiagnosticSource.xml",
+        "system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512",
+        "system.diagnostics.diagnosticsource.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
     "System.IdentityModel.Tokens.Jwt/8.19.2": {
       "sha512": "gqhDC/icByKEutygpr+OFgAmjwTVowyzFjWB8K0q1ww8uFj5a1BQNL+QvijUl9uhq4p8OdDwcAIrjVC+eC9FVA==",
       "type": "package",
@@ -2479,15 +2896,20 @@
         "system.identitymodel.tokens.jwt.nuspec"
       ]
     },
+    "Jobee.Workplace.Billing.Common/1.0.0": {
+      "type": "project",
+      "path": "../../Billing/Jobee.Workplace.Billing.Common/Jobee.Workplace.Billing.Common.csproj",
+      "msbuildProject": "../../Billing/Jobee.Workplace.Billing.Common/Jobee.Workplace.Billing.Common.csproj"
+    },
+    "Jobee.Workplace.Billing.Contracts/1.0.0": {
+      "type": "project",
+      "path": "../../Billing/Jobee.Workplace.Billing.Contracts/Jobee.Workplace.Billing.Contracts.csproj",
+      "msbuildProject": "../../Billing/Jobee.Workplace.Billing.Contracts/Jobee.Workplace.Billing.Contracts.csproj"
+    },
     "Jobee.Workplace.Infrastructure.Postgres/1.0.0": {
       "type": "project",
       "path": "../../../Infrastructure/Jobee.Workplace.Infrastructure.Postgres/Jobee.Workplace.Infrastructure.Postgres.csproj",
       "msbuildProject": "../../../Infrastructure/Jobee.Workplace.Infrastructure.Postgres/Jobee.Workplace.Infrastructure.Postgres.csproj"
-    },
-    "Jobee.Workplace.Infrastructure.RabbitMQ/1.0.0": {
-      "type": "project",
-      "path": "../../../Infrastructure/Jobee.Workplace.Infrastructure.RabbitMQ/Jobee.Workplace.Infrastructure.RabbitMQ.csproj",
-      "msbuildProject": "../../../Infrastructure/Jobee.Workplace.Infrastructure.RabbitMQ/Jobee.Workplace.Infrastructure.RabbitMQ.csproj"
     },
     "Jobee.Workplace.Jobs.Application/1.0.0": {
       "type": "project",
@@ -2547,7 +2969,6 @@
       "Jobee.Workplace.Jobs.Domain >= 1.0.0",
       "Jobee.Workplace.Jobs.Infrastructure >= 1.0.0",
       "Jobee.Workplace.Shared.RestAPI >= 1.0.0",
-      "MediatR >= 14.2.0",
       "Microsoft.AspNetCore.OpenApi >= 10.0.12"
     ]
   },
@@ -2616,11 +3037,6 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
-          "MediatR": {
-            "target": "Package",
-            "version": "[14.2.0, )",
-            "versionCentrallyManaged": true
-          },
           "Microsoft.AspNetCore.OpenApi": {
             "target": "Package",
             "version": "[10.0.12, )",
@@ -2632,24 +3048,18 @@
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
           "FluentValidation": "12.1.1",
           "FluentValidation.DependencyInjectionExtensions": "12.1.1",
-          "MassTransit.Abstractions": "9.2.2",
-          "MassTransit.EntityFrameworkCore": "9.2.2",
-          "MassTransit.Quartz": "9.2.2",
-          "MassTransit.RabbitMQ": "9.2.2",
           "Mediator.Abstractions": "3.0.2",
-          "MediatR": "14.2.0",
-          "MediatR.Contracts": "2.0.1",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
           "Microsoft.AspNetCore.DataProtection.EntityFrameworkCore": "10.0.12",
           "Microsoft.AspNetCore.OpenApi": "10.0.12",
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Microsoft.EntityFrameworkCore.Relational": "10.0.12",
           "Microsoft.Extensions.Caching.Hybrid": "10.10.0",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.12",
-          "Microsoft.Extensions.Configuration.Binder": "10.0.12",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.12",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
           "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "10.0.12",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.12",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3",
           "OpenTelemetry": "1.19.1",
           "OpenTelemetry.Exporter.Console": "1.19.1",
@@ -2658,9 +3068,15 @@
           "OpenTelemetry.Extensions.Hosting": "1.19.1",
           "OpenTelemetry.Instrumentation.AspNetCore": "1.19.0",
           "OpenTelemetry.Instrumentation.EntityFrameworkCore": "1.19.1-beta.1",
+          "Paramore.Brighter": "10.8.1",
+          "Paramore.Brighter.Extensions.DependencyInjection": "10.8.1",
+          "Paramore.Darker": "4.1.1",
+          "Paramore.Darker.AspNetCore": "4.1.1",
           "Scrutor": "7.0.0",
           "Serilog": "4.4.0",
-          "Swashbuckle.AspNetCore": "10.2.3"
+          "Swashbuckle.AspNetCore": "10.2.3",
+          "System.Security.Cryptography.Pkcs": "10.0.15",
+          "System.Security.Cryptography.Xml": "10.0.15"
         },
         "imports": [
           "net461",
@@ -2681,7 +3097,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -3117,26 +3533,6 @@
         "include": "Runtime, Compile, Native, BuildTransitive",
         "version": "[12.1.1, )"
       },
-      "MassTransit.Abstractions": {
-        "include": "Runtime, Compile, Native, BuildTransitive",
-        "version": "[9.2.2, )"
-      },
-      "MassTransit.EntityFrameworkCore": {
-        "include": "Runtime, Compile, Native, BuildTransitive",
-        "version": "[9.2.2, )"
-      },
-      "MassTransit.Quartz": {
-        "include": "Runtime, Compile, Native, BuildTransitive",
-        "version": "[9.2.2, )"
-      },
-      "MassTransit.RabbitMQ": {
-        "include": "Runtime, Compile, Native, BuildTransitive",
-        "version": "[9.2.2, )"
-      },
-      "MediatR.Contracts": {
-        "include": "Runtime, Compile, Native, BuildTransitive",
-        "version": "[2.0.1, )"
-      },
       "Microsoft.AspNetCore.Authentication.JwtBearer": {
         "include": "Runtime, Compile, Native, BuildTransitive",
         "version": "[10.0.12, )"
@@ -3157,9 +3553,25 @@
         "include": "Runtime, Compile, Native, BuildTransitive",
         "version": "[10.10.0, )"
       },
+      "Microsoft.Extensions.Configuration.Abstractions": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[11.0.0, )"
+      },
+      "Microsoft.Extensions.Configuration.Binder": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[11.0.0, )"
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[11.0.0, )"
+      },
       "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": {
         "include": "Runtime, Compile, Native, BuildTransitive",
         "version": "[10.0.12, )"
+      },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[11.0.0, )"
       },
       "Npgsql.EntityFrameworkCore.PostgreSQL": {
         "include": "Runtime, Compile, Native, BuildTransitive",
@@ -3192,6 +3604,22 @@
       "OpenTelemetry.Instrumentation.EntityFrameworkCore": {
         "include": "Runtime, Compile, Native, BuildTransitive",
         "version": "[1.19.1-beta.1, )"
+      },
+      "Paramore.Brighter": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[10.8.1, )"
+      },
+      "Paramore.Brighter.Extensions.DependencyInjection": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[10.8.1, )"
+      },
+      "Paramore.Darker": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[4.1.1, )"
+      },
+      "Paramore.Darker.AspNetCore": {
+        "include": "Runtime, Compile, Native, BuildTransitive",
+        "version": "[4.1.1, )"
       },
       "Scrutor": {
         "include": "Runtime, Compile, Native, BuildTransitive",

@@ -20,9 +20,9 @@ public class Subscription : AggregateRoot<Guid>
 
     public DateTimeOffset? LastRenewedAt { get; private set; }
 
-    public Subscription(Guid productId, Guid companyId, Money price, Period period, DateTimeOffset startsAt)
+    public Subscription(Guid id, Guid productId, Guid companyId, Money price, Period period, DateTimeOffset startsAt)
     {
-        Id = Guid.CreateVersion7();
+        Id = id;
         ProductId = productId;
         CompanyId = companyId;
         Price = price;
@@ -43,7 +43,7 @@ public class Subscription : AggregateRoot<Guid>
         return nextRenewalDate.Date <= timestamp.Date;
     }
     
-    public void MarkAsRenewed(DateTimeOffset timestamp)
+    public void Renew(DateTimeOffset timestamp)
     {
         if (!IsRenewalDue(timestamp))
         {

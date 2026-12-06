@@ -2,12 +2,13 @@ using Jobee.Workplace.Jobs.Contracts.Companies.Queries;
 using Jobee.Workplace.Jobs.Contracts.Companies.Shared;
 using Jobee.Workplace.Jobs.Contracts.Shared;
 using Jobee.Workplace.Jobs.Domain.Companies;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Darker;
 using Microsoft.EntityFrameworkCore;
 
 namespace Jobee.Workplace.Jobs.Infrastructure.Companies.QueryHandlers;
 
-public class GetCompanyQueryHandler : IRequestHandler<GetCompanyQuery, CompanyModel>
+public class GetCompanyQueryHandler : QueryHandlerAsync<GetCompanyQuery, CompanyModel>
 {
     private readonly DbContext _dbContext;
 
@@ -16,7 +17,8 @@ public class GetCompanyQueryHandler : IRequestHandler<GetCompanyQuery, CompanyMo
         _dbContext = dbContext;
     }
 
-    public async Task<CompanyModel> Handle(GetCompanyQuery request, CancellationToken cancellationToken)
+    [QueryTracing(1)]
+    public override async Task<CompanyModel> ExecuteAsync(GetCompanyQuery request, CancellationToken cancellationToken = default)
     {
         var company = await _dbContext.Set<Company>()
             .Where(c => c.Id == request.CompanyId)

@@ -19,9 +19,12 @@ public class Company : Entity<Guid>
         Address = address;
     }
 
-    public Company(string name, string description, Address address) : this(Guid.CreateVersion7(), name, description, address)
+    /// <summary>Creates a new company and raises <see cref="CompanyCreated"/>.</summary>
+    public static Company CreateNew(Guid id, string name, string description, Address address)
     {
-        EnqueueEvent(new CompanyCreated(Id));
+        var company = new Company(id, name, description, address);
+        company.EnqueueEvent(new CompanyCreated(id));
+        return company;
     }
 
     public void Update(string name, string description, Address address)

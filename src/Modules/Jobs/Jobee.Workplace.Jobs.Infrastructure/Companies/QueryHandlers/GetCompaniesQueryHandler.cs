@@ -3,12 +3,13 @@ using Jobee.Workplace.Jobs.Contracts.Companies.Shared;
 using Jobee.Workplace.Jobs.Contracts.Shared;
 using Jobee.Workplace.Jobs.Domain.Companies;
 using Jobee.Workplace.Shared.Contracts.Paging;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Darker;
 using Microsoft.EntityFrameworkCore;
 
 namespace Jobee.Workplace.Jobs.Infrastructure.Companies.QueryHandlers;
 
-public class GetCompaniesQueryHandler : IRequestHandler<GetCompaniesQuery, ResultPage<CompanyModel>>
+public class GetCompaniesQueryHandler : QueryHandlerAsync<GetCompaniesQuery, ResultPage<CompanyModel>>
 {
     private readonly DbContext _dbContext;
 
@@ -17,7 +18,8 @@ public class GetCompaniesQueryHandler : IRequestHandler<GetCompaniesQuery, Resul
         _dbContext = dbContext;
     }
 
-    public async Task<ResultPage<CompanyModel>> Handle(GetCompaniesQuery request, CancellationToken cancellationToken)
+    [QueryTracing(1)]
+    public override async Task<ResultPage<CompanyModel>> ExecuteAsync(GetCompaniesQuery request, CancellationToken cancellationToken = default)
     {
         var query = _dbContext.Set<Company>().AsQueryable();
 

@@ -12,3 +12,4 @@
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.Contracts/obj/Debug/net10.0/Jobee.Workplace.Shared.Contracts.xml
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.Contracts/obj/Debug/net10.0/Jobee.Workplace.Shared.Contracts.pdb
 /home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.Contracts/obj/Debug/net10.0/ref/Jobee.Workplace.Shared.Contracts.dll
+/home/kambie/Projects/jobee/jobee_workplace/src/Shared/Jobee.Workplace.Shared.Contracts/obj/Debug/net10.0/Jobee.Workplace.Shared.Contracts.csproj.AssemblyReference.cache

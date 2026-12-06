@@ -1,10 +1,10 @@
 using Jobee.Workplace.Jobs.Contracts.Categories.Shared;
 using Jobee.Workplace.Shared.Contracts.Paging;
-using MediatR;
+using Paramore.Darker;
 
 namespace Jobee.Workplace.Jobs.Contracts.Categories.Queries;
 
-public class GetCategoriesQuery : IRequest<ResultPage<CategoryModel>>
+public class GetCategoriesQuery : IQuery<ResultPage<CategoryModel>>
 {
     public required int PageSize { get; set; }
     

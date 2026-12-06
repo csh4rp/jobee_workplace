@@ -19,9 +19,9 @@ internal sealed class ConflictExceptionHandler : IExceptionHandler
 
         var currentActivity = Activity.Current;
         var traceId = currentActivity?.TraceId.ToString() ?? httpContext.TraceIdentifier;
-        var response = new ValidationErrorResponse(httpContext.Request.Path,
+        var response = new ConflictErrorResponse(httpContext.Request.Path,
             traceId,
-            [MemberError.Conflict(conflictException.Reference)]);
+            conflictException.Reference);
 
         httpContext.Response.StatusCode = StatusCodes.Status409Conflict;
         await httpContext.Response.WriteAsJsonAsync(response, cancellationToken);

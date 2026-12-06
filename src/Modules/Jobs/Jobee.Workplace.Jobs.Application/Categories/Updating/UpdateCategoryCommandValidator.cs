@@ -7,7 +7,7 @@ public class UpdateCategoryCommandValidator : AbstractValidator<UpdateCategoryCo
 {
     public UpdateCategoryCommandValidator()
     {
-        RuleFor(x => x.Id)
+        RuleFor(x => x.CategoryId)
             .NotEmpty();
 
         RuleFor(x => x.Name)
@@ -18,7 +18,7 @@ public class UpdateCategoryCommandValidator : AbstractValidator<UpdateCategoryCo
             .Must(parentId => !parentId.HasValue || parentId.Value != Guid.Empty);
         
         RuleFor(x => x)
-            .Must(command => command.Id != command.ParentId)
+            .Must(command => command.CategoryId != command.ParentId)
             .When(x => x.ParentId.HasValue);
     }
 }

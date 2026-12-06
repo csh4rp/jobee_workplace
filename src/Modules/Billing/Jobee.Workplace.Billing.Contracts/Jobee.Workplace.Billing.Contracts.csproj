@@ -7,12 +7,16 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="MediatR.Contracts"/>
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\..\..\Shared\Jobee.Workplace.Shared.Common\Jobee.Workplace.Shared.Common.csproj" />
+      <ProjectReference Include="..\..\..\Shared\Jobee.Workplace.Shared.Contracts\Jobee.Workplace.Shared.Contracts.csproj" />
       <ProjectReference Include="..\Jobee.Workplace.Billing.Common\Jobee.Workplace.Billing.Common.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Invoicing\Creation\" />
     </ItemGroup>
 
 </Project>

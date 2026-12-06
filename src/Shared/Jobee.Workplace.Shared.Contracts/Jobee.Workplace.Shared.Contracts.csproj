@@ -6,4 +6,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+        <PackageReference Include="Paramore.Brighter" />
+        <PackageReference Include="Paramore.Darker" />
+    </ItemGroup>
+
 </Project>

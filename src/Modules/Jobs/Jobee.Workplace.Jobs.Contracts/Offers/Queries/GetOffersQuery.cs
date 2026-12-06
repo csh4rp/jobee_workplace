@@ -1,10 +1,10 @@
 using Jobee.Workplace.Jobs.Contracts.Offers.Shared;
 using Jobee.Workplace.Shared.Contracts.Paging;
-using MediatR;
+using Paramore.Darker;
 
 namespace Jobee.Workplace.Jobs.Contracts.Offers.Queries;
 
-public record GetOffersQuery : IRequest<ResultPage<OfferModel>>, IPageFilter
+public record GetOffersQuery : IQuery<ResultPage<OfferModel>>, IPageFilter
 {
     public Guid? CompanyId { get; private set; }
     

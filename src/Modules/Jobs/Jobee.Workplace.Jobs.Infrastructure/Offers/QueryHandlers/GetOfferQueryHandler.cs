@@ -2,12 +2,13 @@ using Jobee.Workplace.Jobs.Contracts.Offers.Queries;
 using Jobee.Workplace.Jobs.Contracts.Offers.Shared;
 using Jobee.Workplace.Jobs.Contracts.Shared;
 using Jobee.Workplace.Jobs.Domain.Offers;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Darker;
 using Microsoft.EntityFrameworkCore;
 
 namespace Jobee.Workplace.Jobs.Infrastructure.Offers.QueryHandlers;
 
-public class GetOfferQueryHandler : IRequestHandler<GetOfferQuery, OfferModel>
+public class GetOfferQueryHandler : QueryHandlerAsync<GetOfferQuery, OfferModel>
 {
     private readonly DbContext _dbContext;
 
@@ -16,7 +17,8 @@ public class GetOfferQueryHandler : IRequestHandler<GetOfferQuery, OfferModel>
         _dbContext = dbContext;
     }
 
-    public async Task<OfferModel> Handle(GetOfferQuery request, CancellationToken cancellationToken)
+    [QueryTracing(1)]
+    public override async Task<OfferModel> ExecuteAsync(GetOfferQuery request, CancellationToken cancellationToken = default)
     {
         var offer = await _dbContext.Set<Offer>()
             .Where(o => o.Id == request.OfferId)
@@ -26,7 +28,7 @@ public class GetOfferQueryHandler : IRequestHandler<GetOfferQuery, OfferModel>
                 CompanyId = o.CompanyId,
                 CategoryId = o.CategoryId,
                 CreatedAt = o.CreatedAt,
-                IsPublished = o.IsPublished,
+                PublishedAt = o.PublishedAt,
                 Title = o.Title,
                 Description = o.Description,
                 WorkType = (WorkTypeModel)o.WorkType,

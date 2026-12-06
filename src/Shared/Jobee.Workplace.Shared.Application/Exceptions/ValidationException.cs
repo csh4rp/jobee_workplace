@@ -4,8 +4,8 @@ namespace Jobee.Workplace.Shared.Application.Exceptions;
 
 public sealed class ValidationException : Exception
 {
-    public ValidationException(params MemberError[] propertyErrors) :
-        base("One or more validation errors occurred.") => Errors = propertyErrors;
+    public ValidationException(params MemberError[] memberErrors) :
+        base("One or more validation errors occurred.") => Errors = memberErrors;
 
     public string Code => "VALIDATION_ERROR";
 

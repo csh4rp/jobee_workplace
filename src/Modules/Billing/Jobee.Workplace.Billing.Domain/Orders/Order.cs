@@ -13,9 +13,9 @@ public sealed class Order : Entity<Guid>
     
     public Money Price { get; private set; }
 
-    public Order(Guid companyId, DateTimeOffset createdAt, Guid productId, Money price)
+    public Order(Guid id, Guid companyId, DateTimeOffset createdAt, Guid productId, Money price)
     {
-        Id = Guid.CreateVersion7();
+        Id = id;
         CompanyId = companyId;
         CreatedAt = createdAt;
         ProductId = productId;

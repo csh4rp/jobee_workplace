@@ -12,7 +12,7 @@ public class OfferModel
 
     public required DateTimeOffset CreatedAt { get; init; }
 
-    public required bool IsPublished { get; init; }
+    public required DateTimeOffset? PublishedAt { get; init; }
 
     public required string Title { get; init; }
 

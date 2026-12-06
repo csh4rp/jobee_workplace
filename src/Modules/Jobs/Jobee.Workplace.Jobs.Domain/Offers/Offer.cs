@@ -10,7 +10,7 @@ public class Offer : Entity<Guid>
     
     public DateTimeOffset CreatedAt { get; private set; }
     
-    public bool IsPublished { get; private set; }
+    public DateTimeOffset? PublishedAt { get; private set; }
     
     public string Title { get; private set; }
     
@@ -57,25 +57,25 @@ public class Offer : Entity<Guid>
         EnqueueEvent(new OfferUpdated(Id));
     }
 
-    public void Publish()
+    public void MarkAsPublished(DateTimeOffset timestamp)
     {
-        if (IsPublished)
+        if (PublishedAt.HasValue)
         {
             throw new InvalidOperationException("Cannot publish offers twice");
         }
         
-        IsPublished = true;
+        PublishedAt = timestamp;
         EnqueueEvent(new OfferPublished(Id));
     }
     
-    public void Unpublish()
+    public void MarkAsUnpublished()
     {
-        if (!IsPublished)
+        if (!PublishedAt.HasValue)
         {
             throw new InvalidOperationException("Cannot unpublish an offer that is not published");
         }
-
-        IsPublished = false;
+        
+        PublishedAt = null;
         EnqueueEvent(new OfferUnpublished(Id));
     }
 }

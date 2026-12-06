@@ -12,8 +12,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="MediatR" />
-      <PackageReference Include="MediatR.Contracts" />
+      <PackageReference Include="Paramore.Brighter.Extensions.DependencyInjection" />
+      <PackageReference Include="Paramore.Darker.AspNetCore" />
       <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
       <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
       <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />

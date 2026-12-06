@@ -162,6 +162,7 @@ public static class Extensions
             .AddExceptionHandlers()
             .AddSingleton(TimeProvider.System)
             .AddTracingServices()
+            .AddScoped<AmbientScopeMiddleware>()
             .AddScoped<TracingMiddleware>()
             .AddScoped<IdentityMiddleware>()
             .AddScoped<BasicAuthMiddleware>()
@@ -214,6 +215,7 @@ public static class Extensions
             });
         });
 
+        app.UseMiddleware<AmbientScopeMiddleware>();
         app.UseMiddleware<BasicAuthMiddleware>();
         app.MapPrometheusScrapingEndpoint();
         app.UseRouting();

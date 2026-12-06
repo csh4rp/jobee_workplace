@@ -1,10 +1,10 @@
 using Jobee.Workplace.Jobs.Contracts.Companies.Shared;
 using Jobee.Workplace.Shared.Contracts.Paging;
-using MediatR;
+using Paramore.Darker;
 
 namespace Jobee.Workplace.Jobs.Contracts.Companies.Queries;
 
-public class GetCompaniesQuery : IRequest<ResultPage<CompanyModel>>, IPageFilter
+public class GetCompaniesQuery : IQuery<ResultPage<CompanyModel>>, IPageFilter
 {
     public required int PageNumber { get; init; }
     

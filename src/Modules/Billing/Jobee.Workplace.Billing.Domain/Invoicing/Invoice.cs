@@ -9,24 +9,29 @@ public sealed class Invoice : Entity<Guid>
 
     public Guid? SubscriptionId { get; private set; }
     
+    public Guid CompanyId { get; private set; }
+    
     public DateTimeOffset CreatedAt { get; private set; }
+    
+    public DateTimeOffset? PaidAt { get; private set; }
     
     public InvoiceStatus Status { get; private set; }
     
     public Money Price { get; private set; }
 
-    private Invoice(Guid? orderId, Guid? subscriptionId, DateTimeOffset createdAt, Money price)
+    private Invoice(Guid? orderId, Guid? subscriptionId, Guid companyId, DateTimeOffset createdAt, Money price)
     {
         Id = Guid.CreateVersion7();
         OrderId = orderId;
         SubscriptionId = subscriptionId;
+        CompanyId = companyId;
         CreatedAt = createdAt;
         Status = InvoiceStatus.Pending;
         Price = price;
         EnqueueEvent(new InvoiceCreated(Id));
     }
     
-    public void MarkAsPaid()
+    public void MarkAsPaid(DateTimeOffset timestamp)
     {
         if (Status != InvoiceStatus.Pending)
         {
@@ -34,6 +39,7 @@ public sealed class Invoice : Entity<Guid>
         }
 
         Status = InvoiceStatus.Paid;
+        PaidAt = timestamp;
         EnqueueEvent(new InvoicePaid(Id, OrderId, SubscriptionId));
     }
     
@@ -57,10 +63,10 @@ public sealed class Invoice : Entity<Guid>
         Status = InvoiceStatus.Canceled;
     }
 
-    public static Invoice FromOrder(Guid orderId, DateTimeOffset createdAt, Money price) => 
-        new(orderId, null, createdAt, price);
+    public static Invoice FromOrder(Guid orderId, Guid companyId, DateTimeOffset createdAt, Money price) => 
+        new(orderId, null, companyId, createdAt, price);
     
-    public static Invoice FromSubscription(Guid subscriptionId, DateTimeOffset createdAt, Money price) => 
-        new(null, subscriptionId, createdAt, price);
+    public static Invoice FromSubscription(Guid subscriptionId, Guid companyId, DateTimeOffset createdAt, Money price) => 
+        new(null, subscriptionId, companyId, createdAt, price);
     
 }

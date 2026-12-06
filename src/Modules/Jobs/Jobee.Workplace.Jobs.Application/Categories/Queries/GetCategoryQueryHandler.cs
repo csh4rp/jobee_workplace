@@ -1,11 +1,12 @@
 using Jobee.Workplace.Jobs.Contracts.Categories.Queries;
 using Jobee.Workplace.Jobs.Contracts.Categories.Shared;
 using Jobee.Workplace.Jobs.Domain.Categories;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Darker;
 
 namespace Jobee.Workplace.Jobs.Application.Categories.Queries;
 
-public class GetCategoryQueryHandler : IRequestHandler<GetCategoryQuery, CategoryModel>
+public class GetCategoryQueryHandler : QueryHandlerAsync<GetCategoryQuery, CategoryModel>
 {
     private readonly ICategoryRepository _categoryRepository;
 
@@ -14,7 +15,8 @@ public class GetCategoryQueryHandler : IRequestHandler<GetCategoryQuery, Categor
         _categoryRepository = categoryRepository;
     }
 
-    public async Task<CategoryModel> Handle(GetCategoryQuery request, CancellationToken cancellationToken)
+    [QueryTracing(1)]
+    public override async Task<CategoryModel> ExecuteAsync(GetCategoryQuery request, CancellationToken cancellationToken = default)
     {
         var category = await _categoryRepository.GetByIdAsync(request.CategoryId, cancellationToken);
         

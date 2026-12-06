@@ -1,11 +1,12 @@
 using Jobee.Workplace.Jobs.Contracts.Categories.Updating;
 using Jobee.Workplace.Jobs.Domain.Categories;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Jobs.Application.Categories.Updating;
 
-public class UpdateCategoryCommandHandler : IRequestHandler<UpdateCategoryCommand>
+public class UpdateCategoryCommandHandler : RequestHandlerAsync<UpdateCategoryCommand>
 {
     private readonly ICategoryRepository _categoryRepository;
     private readonly ILogger<UpdateCategoryCommandHandler> _logger;
@@ -16,18 +17,21 @@ public class UpdateCategoryCommandHandler : IRequestHandler<UpdateCategoryComman
         _logger = logger;
     }
 
-    public async Task Handle(UpdateCategoryCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<UpdateCategoryCommand> HandleAsync(UpdateCategoryCommand command, CancellationToken cancellationToken = default)
     {
-        var category = await _categoryRepository.GetByIdAsync(request.Id, cancellationToken);
+        var category = await _categoryRepository.GetByIdAsync(command.CategoryId, cancellationToken);
 
         category.Update(
-            request.ParentId,
-            request.Name,
-            request.IsActive);
+            command.ParentId,
+            command.Name,
+            command.IsActive);
 
         await _categoryRepository.UpdateAsync(category, cancellationToken);
 
         _logger.LogInformation("Category {CategoryId} updated", category.Id);
+
+        return await base.HandleAsync(command, cancellationToken);
     }
 }
 

@@ -8,6 +8,7 @@ public static class MappingExtensions
     public static Order ToOrder(this PlaceOrderCommand command)
     {
         return new Order(
+            id: command.OrderId,
             companyId: command.CompanyId,
             createdAt: DateTimeOffset.UtcNow,
             productId: command.ProductId,

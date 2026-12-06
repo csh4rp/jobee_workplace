@@ -2,10 +2,12 @@
 
     <ItemGroup>
         <PackageReference Include="FluentValidation" />
-        <PackageReference Include="MediatR" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\..\Shared\Jobee.Workplace.Shared.Application\Jobee.Workplace.Shared.Application.csproj" />
+      <ProjectReference Include="..\..\Billing\Jobee.Workplace.Billing.Contracts\Jobee.Workplace.Billing.Contracts.csproj" />
       <ProjectReference Include="..\Jobee.Workplace.Jobs.Contracts\Jobee.Workplace.Jobs.Contracts.csproj" />
       <ProjectReference Include="..\Jobee.Workplace.Jobs.Domain\Jobee.Workplace.Jobs.Domain.csproj" />
     </ItemGroup>

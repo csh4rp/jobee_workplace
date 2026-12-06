@@ -16,8 +16,4 @@
       <ProjectReference Include="..\Jobee.Workplace.Shared.Domain\Jobee.Workplace.Shared.Domain.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <PackageReference Include="MassTransit.Abstractions" />
-    </ItemGroup>
-
 </Project>

@@ -53,36 +53,23 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "dependencies": {
-            "MediatR.Contracts": {
-              "target": "Package",
-              "version": "[2.0.1, )",
-              "versionCentrallyManaged": true
-            }
-          },
           "centralPackageVersions": {
             "Asp.Versioning.Http": "10.2.3",
             "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
             "FluentValidation": "12.1.1",
             "FluentValidation.DependencyInjectionExtensions": "12.1.1",
-            "MassTransit.Abstractions": "9.2.2",
-            "MassTransit.EntityFrameworkCore": "9.2.2",
-            "MassTransit.Quartz": "9.2.2",
-            "MassTransit.RabbitMQ": "9.2.2",
             "Mediator.Abstractions": "3.0.2",
-            "MediatR": "14.2.0",
-            "MediatR.Contracts": "2.0.1",
             "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
             "Microsoft.AspNetCore.DataProtection.EntityFrameworkCore": "10.0.12",
             "Microsoft.AspNetCore.OpenApi": "10.0.12",
             "Microsoft.EntityFrameworkCore": "10.0.12",
             "Microsoft.EntityFrameworkCore.Relational": "10.0.12",
             "Microsoft.Extensions.Caching.Hybrid": "10.10.0",
-            "Microsoft.Extensions.Configuration.Abstractions": "10.0.12",
-            "Microsoft.Extensions.Configuration.Binder": "10.0.12",
-            "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.12",
+            "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+            "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+            "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
             "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "10.0.12",
-            "Microsoft.Extensions.Logging.Abstractions": "10.0.12",
+            "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
             "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3",
             "OpenTelemetry": "1.19.1",
             "OpenTelemetry.Exporter.Console": "1.19.1",
@@ -91,9 +78,15 @@
             "OpenTelemetry.Extensions.Hosting": "1.19.1",
             "OpenTelemetry.Instrumentation.AspNetCore": "1.19.0",
             "OpenTelemetry.Instrumentation.EntityFrameworkCore": "1.19.1-beta.1",
+            "Paramore.Brighter": "10.8.1",
+            "Paramore.Brighter.Extensions.DependencyInjection": "10.8.1",
+            "Paramore.Darker": "4.1.1",
+            "Paramore.Darker.AspNetCore": "4.1.1",
             "Scrutor": "7.0.0",
             "Serilog": "4.4.0",
-            "Swashbuckle.AspNetCore": "10.2.3"
+            "Swashbuckle.AspNetCore": "10.2.3",
+            "System.Security.Cryptography.Pkcs": "10.0.15",
+            "System.Security.Cryptography.Xml": "10.0.15"
           },
           "imports": [
             "net461",
@@ -111,7 +104,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -434,29 +427,35 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Paramore.Brighter": {
+              "target": "Package",
+              "version": "[10.8.1, )",
+              "versionCentrallyManaged": true
+            },
+            "Paramore.Darker": {
+              "target": "Package",
+              "version": "[4.1.1, )",
+              "versionCentrallyManaged": true
+            }
+          },
           "centralPackageVersions": {
             "Asp.Versioning.Http": "10.2.3",
             "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
             "FluentValidation": "12.1.1",
             "FluentValidation.DependencyInjectionExtensions": "12.1.1",
-            "MassTransit.Abstractions": "9.2.2",
-            "MassTransit.EntityFrameworkCore": "9.2.2",
-            "MassTransit.Quartz": "9.2.2",
-            "MassTransit.RabbitMQ": "9.2.2",
             "Mediator.Abstractions": "3.0.2",
-            "MediatR": "14.2.0",
-            "MediatR.Contracts": "2.0.1",
             "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
             "Microsoft.AspNetCore.DataProtection.EntityFrameworkCore": "10.0.12",
             "Microsoft.AspNetCore.OpenApi": "10.0.12",
             "Microsoft.EntityFrameworkCore": "10.0.12",
             "Microsoft.EntityFrameworkCore.Relational": "10.0.12",
             "Microsoft.Extensions.Caching.Hybrid": "10.10.0",
-            "Microsoft.Extensions.Configuration.Abstractions": "10.0.12",
-            "Microsoft.Extensions.Configuration.Binder": "10.0.12",
-            "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.12",
+            "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+            "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+            "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
             "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "10.0.12",
-            "Microsoft.Extensions.Logging.Abstractions": "10.0.12",
+            "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
             "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3",
             "OpenTelemetry": "1.19.1",
             "OpenTelemetry.Exporter.Console": "1.19.1",
@@ -465,9 +464,15 @@
             "OpenTelemetry.Extensions.Hosting": "1.19.1",
             "OpenTelemetry.Instrumentation.AspNetCore": "1.19.0",
             "OpenTelemetry.Instrumentation.EntityFrameworkCore": "1.19.1-beta.1",
+            "Paramore.Brighter": "10.8.1",
+            "Paramore.Brighter.Extensions.DependencyInjection": "10.8.1",
+            "Paramore.Darker": "4.1.1",
+            "Paramore.Darker.AspNetCore": "4.1.1",
             "Scrutor": "7.0.0",
             "Serilog": "4.4.0",
-            "Swashbuckle.AspNetCore": "10.2.3"
+            "Swashbuckle.AspNetCore": "10.2.3",
+            "System.Security.Cryptography.Pkcs": "10.0.15",
+            "System.Security.Cryptography.Xml": "10.0.15"
           },
           "imports": [
             "net461",
@@ -485,7 +490,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

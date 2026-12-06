@@ -1,9 +1,9 @@
 using Jobee.Workplace.Jobs.Contracts.Companies.Shared;
-using MediatR;
+using Paramore.Darker;
 
 namespace Jobee.Workplace.Jobs.Contracts.Companies.Queries;
 
-public record GetCompanyQuery : IRequest<CompanyModel>
+public record GetCompanyQuery : IQuery<CompanyModel>
 {
     public Guid CompanyId { get; private set; }
     

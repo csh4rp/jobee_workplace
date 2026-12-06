@@ -1,11 +1,12 @@
 using Jobee.Workplace.Jobs.Contracts.Categories.Creation;
 using Jobee.Workplace.Jobs.Domain.Categories;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Jobs.Application.Categories.Creation;
 
-internal sealed class CreateCategoryCommandHandler : IRequestHandler<CreateCategoryCommand, Guid>
+internal sealed class CreateCategoryCommandHandler : RequestHandlerAsync<CreateCategoryCommand>
 {
     private readonly ICategoryRepository _categoryRepository;
     private readonly ILogger<CreateCategoryCommandHandler> _logger;
@@ -16,18 +17,20 @@ internal sealed class CreateCategoryCommandHandler : IRequestHandler<CreateCateg
         _logger = logger;
     }
 
-    public async Task<Guid> Handle(CreateCategoryCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<CreateCategoryCommand> HandleAsync(CreateCategoryCommand command, CancellationToken cancellationToken = default)
     {
         var category = new Category(
-            request.ParentId,
-            request.Name,
-            request.IsActive);
+            command.CategoryId,
+            command.ParentId,
+            command.Name,
+            command.IsActive);
 
         await _categoryRepository.AddAsync(category, cancellationToken);
 
         _logger.LogInformation("Category {CategoryId} created", category.Id);
         
-        return category.Id;
+        return await base.HandleAsync(command, cancellationToken);
     }
 }
 

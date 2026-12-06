@@ -10,9 +10,9 @@ public class Category : Entity<Guid>
     
     public bool IsActive { get; set; }
     
-    public Category(Guid? parentId, string name, bool isActive)
+    public Category(Guid id, Guid? parentId, string name, bool isActive)
     {
-        Id = Guid.CreateVersion7();
+        Id = id;
         ParentId = parentId;
         Name = name;
         IsActive = isActive;

@@ -2,12 +2,13 @@ using Jobee.Workplace.Jobs.Contracts.Categories.Queries;
 using Jobee.Workplace.Jobs.Contracts.Categories.Shared;
 using Jobee.Workplace.Jobs.Domain.Categories;
 using Jobee.Workplace.Shared.Contracts.Paging;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Darker;
 using Microsoft.EntityFrameworkCore;
 
 namespace Jobee.Workplace.Jobs.Infrastructure.Categories.QueryHandlers;
 
-public class GetCategoriesQueryHandler : IRequestHandler<GetCategoriesQuery, ResultPage<CategoryModel>>
+public class GetCategoriesQueryHandler : QueryHandlerAsync<GetCategoriesQuery, ResultPage<CategoryModel>>
 {
     private readonly DbContext _dbContext;
 
@@ -16,7 +17,8 @@ public class GetCategoriesQueryHandler : IRequestHandler<GetCategoriesQuery, Res
         _dbContext = dbContext;
     }
 
-    public async Task<ResultPage<CategoryModel>> Handle(GetCategoriesQuery request, CancellationToken cancellationToken)
+    [QueryTracing(1)]
+    public override async Task<ResultPage<CategoryModel>> ExecuteAsync(GetCategoriesQuery request, CancellationToken cancellationToken = default)
     {
         var query = _dbContext.Set<Category>().AsQueryable();
 

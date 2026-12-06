@@ -1,9 +1,11 @@
+using System.Globalization;
+
 namespace Jobee.Workplace.Shared.Contracts.Errors;
 
 public class MemberError : Error
 {
     public MemberError(string code, string message, string reference) : base(code, message) =>
-        Reference = $"{char.ToLower(reference[0])}{reference[1..]}";
+        Reference = $"{char.ToLower(reference[0], CultureInfo.InvariantCulture)}{reference[1..]}";
 
     public string Reference { get; private set; }
 

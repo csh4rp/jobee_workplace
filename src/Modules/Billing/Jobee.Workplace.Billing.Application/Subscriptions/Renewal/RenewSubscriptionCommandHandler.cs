@@ -1,11 +1,12 @@
 using Jobee.Workplace.Billing.Contracts.Subscriptions.Renewal;
 using Jobee.Workplace.Billing.Domain.Subscriptions;
-using MediatR;
+using Jobee.Workplace.Shared.Application.Pipeline;
+using Paramore.Brighter;
 using Microsoft.Extensions.Logging;
 
 namespace Jobee.Workplace.Billing.Application.Subscriptions.Renewal;
 
-public class RenewSubscriptionCommandHandler : IRequestHandler<RenewSubscriptionCommand>
+public class RenewSubscriptionCommandHandler : RequestHandlerAsync<RenewSubscriptionCommand>
 {
     private readonly ISubscriptionRepository _subscriptionRepository;
     private readonly TimeProvider _timeProvider;
@@ -20,14 +21,17 @@ public class RenewSubscriptionCommandHandler : IRequestHandler<RenewSubscription
         _logger = logger;
     }
 
-    public async Task Handle(RenewSubscriptionCommand request, CancellationToken cancellationToken)
+    [RequestTracing(1)]
+    public override async Task<RenewSubscriptionCommand> HandleAsync(RenewSubscriptionCommand command, CancellationToken cancellationToken = default)
     {
-        var subscription = await _subscriptionRepository.GetByIdAsync(request.SubscriptionId, cancellationToken);
+        var subscription = await _subscriptionRepository.GetByIdAsync(command.SubscriptionId, cancellationToken);
 
-        subscription.MarkAsRenewed(_timeProvider.GetUtcNow());
+        subscription.Renew(_timeProvider.GetUtcNow());
 
         await _subscriptionRepository.UpdateAsync(subscription, cancellationToken);
 
         _logger.LogInformation("Subscription {SubscriptionId} renewed", subscription.Id);
+
+        return await base.HandleAsync(command, cancellationToken);
     }
 }

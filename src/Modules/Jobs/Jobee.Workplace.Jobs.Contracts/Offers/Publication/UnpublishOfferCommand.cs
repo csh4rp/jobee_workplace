@@ -1,8 +1,8 @@
-using MediatR;
+using Jobee.Workplace.Shared.Contracts.Commands;
 
 namespace Jobee.Workplace.Jobs.Contracts.Offers.Publication;
 
-public class UnpublishOfferCommand : IRequest
+public record UnpublishOfferCommand : CommandBase
 {
     public Guid OfferId { get; private set; }
     

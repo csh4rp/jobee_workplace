@@ -1,10 +1,10 @@
 using Jobee.Workplace.Jobs.Contracts.Offers.Shared;
 using Jobee.Workplace.Jobs.Contracts.Shared;
-using MediatR;
+using Jobee.Workplace.Shared.Contracts.Commands;
 
 namespace Jobee.Workplace.Jobs.Contracts.Offers.Updating;
 
-public class UpdateOfferCommand : IRequest
+public record UpdateOfferCommand : CommandBase
 {
     public Guid OfferId { get; private set; }
 
